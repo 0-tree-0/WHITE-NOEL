@@ -1425,3 +1425,21 @@ body.no-scroll { overflow:hidden; }
 .faction-tagline[data-faction="REGRET"] { color: #efadb3; }
 .faction-tagline[data-faction="CELESTE"] { color: #b7d6ff; }
 .faction-tagline[data-faction="DELIGHT"] { color: #b6e4c2; }
+
+/* Colorable text-style down arrow between the ZETA label and emblem. */
+.faction-arrow {
+  display: block;
+  margin: 2px 0 4px;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  text-align: center;
+}
+.faction-arrow[hidden] { display: none !important; }
+.faction-arrow[data-faction="REVERIE"] { color: #d8c8ef; }
+.faction-arrow[data-faction="REGRET"] { color: #efadb3; }
+.faction-arrow[data-faction="CELESTE"] { color: #b7d6ff; }
+.faction-arrow[data-faction="DELIGHT"] { color: #b6e4c2; }
+@media (max-width: 767px) {
+  .characters .faction-arrow { font-size: 16px; margin: 0 0 2px; }
+}
