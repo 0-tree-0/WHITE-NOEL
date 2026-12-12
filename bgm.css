@@ -184,3 +184,9 @@
   .archive-bgm-controls .archive-bgm-play { width:64px; height:64px; flex-basis:64px; }
   .archive-bgm-track { min-height:48px; font-size:18px; }
 }
+
+
+/* Explain a browser-blocked autoplay and keep the recovery hint beside the launcher. */
+.archive-bgm-hint { position:fixed; z-index:2147482001; right:max(84px,calc(14px + 72px + 10px)); bottom:max(31px,calc(14px + 22px)); max-width:min(250px,calc(100vw - 104px)); padding:8px 11px; border:1px solid rgba(169,193,216,.55); border-radius:999px; background:rgba(9,19,33,.94); color:#edf2f7; font:11px/1.35 "Noto Sans KR",sans-serif; box-shadow:0 4px 18px rgba(0,0,0,.28); }
+.archive-bgm-hint[hidden] { display:none !important; }
+@media(max-width:767px) { .archive-bgm-hint { right:max(72px,calc(14px + 62px + 8px)); bottom:max(24px,calc(14px + 18px)); font-size:10px; } }
