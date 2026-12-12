@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=bgm-root-layer-4">
+  <link rel="stylesheet" href="./style.css?v=bgm-rebuild-5">
 </head>
 
 <body>
@@ -98,52 +98,43 @@
     <span>END OF ARCHIVE</span>
   </footer>
 
-<div class="bgm-player is-collapsed">
-      <button class="bgm-close" id="bgm-close" type="button" aria-label="플레이어 닫기">×</button>
-
-
-      <div class="bgm-info">
-        <span class="bgm-label">WHITE NOËL</span>
-        <span id="bgm-title">Snowlight</span>
-      </div>
-
-      <div class="bgm-progress"><input id="bgm-progress" type="range" min="0" max="100" value="0" aria-label="재생 위치"><div><span id="bgm-current-time">0:00</span><span id="bgm-duration">--:--</span></div></div>
-      <div class="bgm-controls">
-        <button id="bgm-shuffle" aria-label="셔플 끄기" aria-pressed="false">⤨</button>
-        <button id="bgm-prev" aria-label="이전 곡">◀</button>
-        <button id="bgm-toggle" aria-label="재생"><span class="bgm-play-icon">▶</span><span class="bgm-play-label">재생</span></button>
-        <button id="bgm-next" aria-label="다음 곡">▶|</button>
-        <button id="bgm-repeat" aria-label="반복 끄기" aria-pressed="false">⟳</button>
-      </div>
-      <ol class="bgm-track-list" id="bgm-track-list" aria-label="BGM 곡 목록"></ol>
-
-      <div class="bgm-volume">
-        <span>VOL</span>
-        <input
-          id="bgm-volume"
-          type="range"
-          min="0"
-          max="1"
-          step="0.01"
-          value="0.4"
-          aria-label="음량 조절"
-        >
-      </div>
-
-      <audio id="bgm"></audio>
-
+<button class="bgm-launcher" id="bgm-launcher" type="button" aria-label="BGM 플레이어 열기">
+  <img src="./images/bgm-crystal-button.jpg" alt="">
+</button>
+<div class="bgm-overlay" id="bgm-overlay" hidden>
+  <section class="bgm-panel" role="dialog" aria-modal="true" aria-labelledby="bgm-heading">
+    <button class="bgm-dismiss" id="bgm-dismiss" type="button" aria-label="플레이어 닫기">×</button>
+    <span class="bgm-ornament" aria-hidden="true">✧</span>
+    <p class="bgm-heading" id="bgm-heading">B G M&nbsp; P L A Y L I S T</p>
+    <h2 class="bgm-song-title" id="bgm-song-title">Snowlight</h2>
+    <div class="bgm-seek">
+      <input id="bgm-seek" type="range" min="0" max="100" value="0" aria-label="재생 위치">
+      <div><span id="bgm-elapsed">0:00</span><span id="bgm-length">--:--</span></div>
     </div>
-
-<button type="button" id="bgm-open" class="bgm-open" aria-label="BGM 플레이어 열기" aria-expanded="false">♫</button>
+    <div class="bgm-transport">
+      <button id="bgm-shuffle" type="button" aria-label="셔플 끄기" aria-pressed="false">⤨</button>
+      <button id="bgm-previous" type="button" aria-label="이전 곡">|◀</button>
+      <button class="bgm-play" id="bgm-play" type="button" aria-label="재생"><span class="bgm-play-icon">▶</span><span class="bgm-play-label">재생</span></button>
+      <button id="bgm-next" type="button" aria-label="다음 곡">▶|</button>
+      <button id="bgm-repeat" type="button" aria-label="반복 끄기" aria-pressed="false">⟳</button>
+    </div>
+    <p class="bgm-status" id="bgm-status" aria-live="polite">음악을 선택하거나 재생 버튼을 눌러주세요.</p>
+    <div class="bgm-list-divider"><i>✧</i></div>
+    <ol class="bgm-songs" id="bgm-songs" aria-label="곡 목록"></ol>
+    <audio id="bgm-audio" preload="none" playsinline></audio>
+    <span class="bgm-ornament bgm-ornament-bottom" aria-hidden="true">✧</span>
+  </section>
+</div>
 
   <!-- CHARACTER DATA -->
-  <script src="./gallery.js?v=bgm-root-layer-4"></script>
+  <script src="./gallery.js?v=bgm-rebuild-5"></script>
 
   <!-- CHARACTER DISPLAY + BGM PLAYER -->
-  <script src="./script.js?v=bgm-root-layer-4"></script>
+  <script src="./script.js?v=bgm-rebuild-5"></script>
 
 </body>
 </html>
+
 
 
 
