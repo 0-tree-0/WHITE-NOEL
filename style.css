@@ -1254,3 +1254,6 @@ body.no-scroll { overflow:hidden; }
     pointer-events: none;
   }
 }
+
+/* Let the hidden state close the launcher while the playlist is open. */
+body > #bgm-launcher[hidden] { display: none !important; visibility: hidden !important; }
