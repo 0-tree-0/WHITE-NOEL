@@ -1307,7 +1307,7 @@ body > #bgm-launcher[hidden] { display: none !important; visibility: hidden !imp
     max-height: none !important;
     overflow: visible !important;
     margin: 0;
-    font-size: 11px !important;
+    font-size: 12px !important;
     line-height: 1.4;
     white-space: pre-line;
   }
