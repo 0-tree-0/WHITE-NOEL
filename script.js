@@ -196,6 +196,12 @@ if (characterList) {
 
 /* BGM player rebuilt as an isolated mobile-first component. */
 (() => {
+  const mobileBgmDisabled = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+  if (mobileBgmDisabled) {
+    document.getElementById("bgm-launcher")?.remove();
+    document.getElementById("bgm-overlay")?.remove();
+    return;
+  }
   const audio = document.getElementById("bgm-audio");
   const launcher = document.getElementById("bgm-launcher");
   const overlay = document.getElementById("bgm-overlay");
