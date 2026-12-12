@@ -147,7 +147,8 @@ if (characterList) {
 
     function renderDetails(character, index) {
       detailsPanel.innerHTML = "";
-      factionTagline.hidden = character.faction !== "REVERIE";
+      factionTagline.hidden = !character.faction;
+      factionTagline.dataset.faction = character.faction || "";
       if (character.factionLogo) {
         factionLogo.src = character.factionLogo;
         factionLogo.alt = (character.faction || "세력") + " 로고";
