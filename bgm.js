@@ -1,6 +1,5 @@
 (() => {
   const launcher = document.getElementById("archive-bgm-launcher");
-  const hint = document.getElementById("archive-bgm-hint");
   const overlay = document.getElementById("archive-bgm-overlay");
   const closeButton = document.getElementById("archive-bgm-close");
   const audio = document.getElementById("archive-bgm-audio");
@@ -86,13 +85,11 @@
       const result = audio.play();
       if (result && typeof result.then === "function") await result;
       autoplayBlocked = false;
-      if (hint) hint.hidden = true;
       if (status) status.textContent = "재생 중";
       paintPlaybackState(true);
     } catch (error) {
       paintPlaybackState(false);
       autoplayBlocked = !!(error && error.name === "NotAllowedError");
-      if (hint) hint.hidden = !autoplayBlocked;
       if (status) {
         status.textContent = autoplayBlocked
           ? "브라우저가 자동재생을 막았습니다. 눈꽃 버튼을 눌러 재생하세요."
