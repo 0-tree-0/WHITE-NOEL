@@ -1443,3 +1443,13 @@ body.no-scroll { overflow:hidden; }
 @media (max-width: 767px) {
   .characters .faction-arrow { font-size: 16px; margin: 0 0 2px; }
 }
+
+/* Keep the page background inside the mobile viewport; the carousel remains horizontal. */
+@media (max-width: 767px) {
+  .ambient-two {
+    width: 180px;
+    height: 180px;
+    right: max(60px, 16vw);
+    filter: blur(60px);
+  }
+}
