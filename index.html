@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=viewport-fit-26">
+  <link rel="stylesheet" href="./style.css?v=bgm-rebuild-27">
+  <link rel="stylesheet" href="./bgm.css?v=bgm-rebuild-27">
 </head>
 
 <body>
@@ -98,39 +99,43 @@
     <span>END OF ARCHIVE</span>
   </footer>
 
-<button class="bgm-launcher" id="bgm-launcher" type="button" aria-label="BGM 플레이어 열기">
+<button class="archive-bgm-launcher" id="archive-bgm-launcher" type="button" aria-label="BGM 플레이어 열기" aria-controls="archive-bgm-overlay">
   <img src="./images/bgm-crystal-button.jpg" alt="">
 </button>
-<div class="bgm-overlay" id="bgm-overlay" hidden>
-  <section class="bgm-panel" role="dialog" aria-modal="true" aria-labelledby="bgm-heading">
-    <button class="bgm-dismiss" id="bgm-dismiss" type="button" aria-label="플레이어 닫기">×</button>
-    <span class="bgm-ornament" aria-hidden="true">✧</span>
-    <p class="bgm-heading" id="bgm-heading">B G M&nbsp; P L A Y L I S T</p>
-    <h2 class="bgm-song-title" id="bgm-song-title">Snowlight</h2>
-    <div class="bgm-seek">
-      <input id="bgm-seek" type="range" min="0" max="100" value="0" aria-label="재생 위치">
-      <div><span id="bgm-elapsed">0:00</span><span id="bgm-length">--:--</span></div>
+<div class="archive-bgm-overlay" id="archive-bgm-overlay" hidden>
+  <section class="archive-bgm-panel" role="dialog" aria-modal="true" aria-labelledby="archive-bgm-heading">
+    <button class="archive-bgm-close" id="archive-bgm-close" type="button" aria-label="플레이어 닫기">×</button>
+    <span class="archive-bgm-ornament" aria-hidden="true">✧</span>
+    <p class="archive-bgm-heading" id="archive-bgm-heading">B G M&nbsp; P L A Y L I S T</p>
+    <h2 class="archive-bgm-title" id="archive-bgm-title">Snowlight</h2>
+    <div class="archive-bgm-seek">
+      <input id="archive-bgm-seek" type="range" min="0" max="100" value="0" aria-label="재생 위치">
+      <div><span id="archive-bgm-elapsed">0:00</span><span id="archive-bgm-duration">--:--</span></div>
     </div>
-    <div class="bgm-transport">
-      <button id="bgm-shuffle" type="button" aria-label="셔플 끄기" aria-pressed="false">⤨</button>
-      <button id="bgm-previous" type="button" aria-label="이전 곡">|◀</button>
-      <button class="bgm-play" id="bgm-play" type="button" aria-label="재생"><span class="bgm-play-icon">▶</span><span class="bgm-play-label">재생</span></button>
-      <button id="bgm-next" type="button" aria-label="다음 곡">▶|</button>
-      <button id="bgm-repeat" type="button" aria-label="반복 끄기" aria-pressed="false">⟳</button>
+    <div class="archive-bgm-controls">
+      <button id="archive-bgm-shuffle" type="button" aria-label="셔플 끄기" aria-pressed="false">⤨</button>
+      <button id="archive-bgm-previous" type="button" aria-label="이전 곡">|◀</button>
+      <button class="archive-bgm-play" id="archive-bgm-play" type="button" aria-label="재생">
+        <span class="archive-bgm-play-icon" aria-hidden="true">▶</span>
+        <span class="archive-bgm-play-label">재생</span>
+      </button>
+      <button id="archive-bgm-next" type="button" aria-label="다음 곡">▶|</button>
+      <button id="archive-bgm-repeat" type="button" aria-label="반복 끄기" aria-pressed="false">⟳</button>
     </div>
-    <p class="bgm-status" id="bgm-status" aria-live="polite">음악을 선택하거나 재생 버튼을 눌러주세요.</p>
-    <div class="bgm-list-divider"><i>✧</i></div>
-    <ol class="bgm-songs" id="bgm-songs" aria-label="곡 목록"></ol>
-    <audio id="bgm-audio" preload="none" playsinline></audio>
-    <span class="bgm-ornament bgm-ornament-bottom" aria-hidden="true">✧</span>
+    <p class="archive-bgm-status" id="archive-bgm-status" aria-live="polite">재생 버튼을 눌러 음악을 시작하세요.</p>
+    <div class="archive-bgm-divider"><i aria-hidden="true">✧</i></div>
+    <ol class="archive-bgm-list" id="archive-bgm-list" aria-label="곡 목록"></ol>
+    <audio id="archive-bgm-audio" preload="none" playsinline></audio>
+    <span class="archive-bgm-ornament archive-bgm-ornament-bottom" aria-hidden="true">✧</span>
   </section>
 </div>
 
   <!-- CHARACTER DATA -->
-  <script src="./gallery.js?v=viewport-fit-26"></script>
+  <script src="./gallery.js?v=bgm-rebuild-27"></script>
 
   <!-- CHARACTER DISPLAY + BGM PLAYER -->
-  <script src="./script.js?v=viewport-fit-26"></script>
+  <script src="./script.js?v=bgm-rebuild-27"></script>
+  <script src="./bgm.js?v=bgm-rebuild-27"></script>
 
 </body>
 </html>
