@@ -1062,7 +1062,9 @@ body { background:#07111D; color:#EDF2F7; }
 .scroll-hero .hero-down { background:rgba(8,19,33,.48); backdrop-filter:blur(6px); }
 
 @media (max-width: 700px) {
-  .characters .section-heading h2 { font-size: 28px !important; letter-spacing: .09em; }
+  .characters .section-heading h2 { font-size: 25px !important; letter-spacing: .09em; }
+  .characters .section-heading p { font-size: 11px !important; }
+  .world-copy h1 { font-size: 26px !important; }
 }
 
 /* Compact mobile character note: short 7:2 card, name once, comment once. */
