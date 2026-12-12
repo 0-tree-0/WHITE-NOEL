@@ -1477,3 +1477,9 @@ body.no-scroll { overflow:hidden; }
 
 /* Remove stale floating autoplay notices from cached page markup. */
 #archive-bgm-hint { display: none !important; }
+
+
+/* Mobile only: lift the brightness of the sharp foreground artwork as well. */
+@media (max-width: 767px) {
+  .scroll-hero::after { filter: brightness(1.2) saturate(1.08); }
+}
