@@ -1257,3 +1257,95 @@ body.no-scroll { overflow:hidden; }
 
 /* Let the hidden state close the launcher while the playlist is open. */
 body > #bgm-launcher[hidden] { display: none !important; visibility: hidden !important; }
+
+/* Mobile character section: keep the complete note, portrait, and controls in one view. */
+@media (max-width: 767px) {
+  .characters {
+    padding-top: 18px;
+    padding-bottom: 24px;
+  }
+  .characters .section-kicker {
+    margin-bottom: 6px;
+  }
+  .characters .section-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 6px 0 12px;
+    white-space: nowrap;
+  }
+  .characters .section-heading h2 {
+    flex: 0 0 auto;
+    font-size: 24px !important;
+    letter-spacing: .055em;
+  }
+  .characters .section-heading p {
+    flex: 0 0 auto;
+    margin: 0 !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+  .characters .section-heading p::before {
+    content: "·";
+    margin-right: 7px;
+    color: #91A8BF;
+  }
+  .characters .character-layout { gap: 8px; }
+  .characters .character-info-column { width: 100%; }
+  .characters .character-paper {
+    width: min(68vw, 270px);
+    max-width: none;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: auto;
+    margin: 0 0 4px 6vw;
+    padding: 8px 12px;
+  }
+  .characters .character-paper p {
+    display: block;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0;
+    font-size: 11px !important;
+    line-height: 1.4;
+    white-space: pre-line;
+  }
+  .characters .character-viewport { padding: 2px 0 0; }
+  .characters .character-visual {
+    height: 38vh;
+    height: 38svh;
+    max-height: 300px;
+    overflow: hidden;
+  }
+  .characters .character-visual img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 34%;
+  }
+  .characters .character-name { margin-top: 5px; font-size: 13px; }
+  .characters .carousel-controls {
+    position: relative;
+    z-index: 2;
+    gap: 18px;
+    margin-top: 6px;
+    padding-bottom: 4px;
+  }
+  .characters .carousel-arrow {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(169,193,216,.72);
+    background: rgba(8,19,33,.7);
+    color: #EDF2F7;
+    font-size: 26px;
+    line-height: 1;
+    opacity: 1;
+    visibility: visible;
+  }
+  .characters .carousel-current-name { min-width: 96px; font-size: 12px; }
+}
