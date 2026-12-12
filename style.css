@@ -1489,3 +1489,28 @@ body.no-scroll { overflow:hidden; }
 @media (max-width: 767px) {
   .scroll-hero::before { display: none !important; }
 }
+
+
+/* Place the story line in the open band above the mobile hero artwork. */
+@media (max-width: 767px) {
+  .scroll-hero > .hero-quote {
+    display: block !important;
+    position: absolute;
+    z-index: 3;
+    top: clamp(38px, 7svh, 68px);
+    left: 50%;
+    width: min(90%, 520px);
+    margin: 0;
+    transform: translateX(-50%);
+    color: #d7e2ee;
+    font-family: "Cormorant Garamond", "Noto Sans KR", serif;
+    font-size: clamp(14px, 3.8vw, 17px);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: .035em;
+    line-height: 1.65;
+    text-align: center;
+    text-shadow: 0 1px 12px rgba(169, 193, 216, .24);
+    pointer-events: none;
+  }
+}
