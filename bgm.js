@@ -1,5 +1,6 @@
 (() => {
   const launcher = document.getElementById("archive-bgm-launcher");
+  const hint = document.getElementById("archive-bgm-hint");
   const overlay = document.getElementById("archive-bgm-overlay");
   const closeButton = document.getElementById("archive-bgm-close");
   const audio = document.getElementById("archive-bgm-audio");
@@ -31,6 +32,7 @@
   let shuffle = false;
   let repeat = false;
   let lastFocus = null;
+  let autoplayBlocked = false;
 
   function timeText(value) {
     return Number.isFinite(value)
@@ -83,13 +85,17 @@
     try {
       const result = audio.play();
       if (result && typeof result.then === "function") await result;
+      autoplayBlocked = false;
+      if (hint) hint.hidden = true;
       if (status) status.textContent = "재생 중";
       paintPlaybackState(true);
     } catch (error) {
       paintPlaybackState(false);
+      autoplayBlocked = !!(error && error.name === "NotAllowedError");
+      if (hint) hint.hidden = !autoplayBlocked;
       if (status) {
-        status.textContent = error && error.name === "NotAllowedError"
-          ? "브라우저가 재생을 막았습니다. 재생 버튼을 다시 눌러주세요."
+        status.textContent = autoplayBlocked
+          ? "브라우저가 자동재생을 막았습니다. 눈꽃 버튼을 눌러 재생하세요."
           : "음원을 불러오지 못했습니다. 연결을 확인해주세요.";
       }
       console.error("BGM 재생 실패:", audio.currentSrc, error);
@@ -139,7 +145,10 @@
     }
   }
 
-  launcher.addEventListener("click", openPlayer);
+  launcher.addEventListener("click", () => {
+    openPlayer();
+    if (autoplayBlocked) playCurrentTrack();
+  });
   closeButton.addEventListener("click", closePlayer);
   overlay.addEventListener("click", event => {
     if (event.target === overlay) closePlayer();
@@ -197,4 +206,5 @@
 
   title.textContent = tracks[0].title;
   renderTracks();
+  playCurrentTrack();
 })();
