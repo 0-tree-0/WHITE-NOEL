@@ -59,10 +59,15 @@ if (characterList) {
     factionLogo.decoding = "async";
     factionLogo.hidden = true;
 
+    const factionTagline = document.createElement("span");
+    factionTagline.className = "faction-tagline";
+    factionTagline.textContent = "❄ ZETA 만나러가기 ❄";
+    factionTagline.hidden = true;
+
     const detailsPanel = document.createElement("section");
     detailsPanel.className = "character-paper";
     detailsPanel.setAttribute("aria-live", "polite");
-    infoColumn.append(factionLogo, detailsPanel);
+    infoColumn.append(factionTagline, factionLogo, detailsPanel);
 
     const carouselColumn = document.createElement("div");
     carouselColumn.className = "character-carousel-column";
@@ -142,6 +147,7 @@ if (characterList) {
 
     function renderDetails(character, index) {
       detailsPanel.innerHTML = "";
+      factionTagline.hidden = character.faction !== "REVERIE";
       if (character.factionLogo) {
         factionLogo.src = character.factionLogo;
         factionLogo.alt = (character.faction || "세력") + " 로고";
