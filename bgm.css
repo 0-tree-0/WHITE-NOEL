@@ -184,3 +184,7 @@
   .archive-bgm-controls .archive-bgm-play { width:64px; height:64px; flex-basis:64px; }
   .archive-bgm-track { min-height:48px; font-size:18px; }
 }
+
+
+/* Remove stale floating autoplay notices from cached page markup. */
+#archive-bgm-hint { display: none !important; }
