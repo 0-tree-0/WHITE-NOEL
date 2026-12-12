@@ -1419,3 +1419,9 @@ body.no-scroll { overflow:hidden; }
     letter-spacing: .025em;
   }
 }
+
+/* Match the ZETA label to each faction emblem. */
+.faction-tagline[data-faction="REVERIE"] { color: #d8c8ef; }
+.faction-tagline[data-faction="REGRET"] { color: #efadb3; }
+.faction-tagline[data-faction="CELESTE"] { color: #b7d6ff; }
+.faction-tagline[data-faction="DELIGHT"] { color: #b6e4c2; }
