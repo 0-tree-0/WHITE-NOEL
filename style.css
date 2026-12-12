@@ -1441,3 +1441,35 @@ body.no-scroll { overflow:hidden; }
     filter: blur(60px);
   }
 }
+
+
+/* Mobile hero: keep the full, sharp artwork visible and fill its tall letterbox
+   with a softly blurred version of the same artwork instead of a flat dark field. */
+@media (max-width: 767px) {
+  .scroll-hero {
+    isolation: isolate;
+    background-color: #081321;
+    background-image: none;
+  }
+  .scroll-hero::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    z-index: 0;
+    background: url("./images/white-noel-main.png") center / cover no-repeat;
+    filter: blur(18px) brightness(1.18) saturate(1.12);
+    opacity: .9;
+    pointer-events: none;
+  }
+  .scroll-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: url("./images/white-noel-main.png") center / 100% auto no-repeat;
+    pointer-events: none;
+  }
+  .scroll-hero-copy {
+    z-index: 2;
+  }
+}
