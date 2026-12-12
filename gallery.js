@@ -49,7 +49,7 @@ window.CHARACTERS = [
     factionLogo: "./images/REGRET_lighter-transparent.png",
     image: "./images/Ju-Hyeong-jin.jpg",
     alt: "리그렛 소속 변호사",
-    description: "리그렛 소속\n건강·의료품 관리"
+    description: "변호사\n리그렛 소속\n건강·의료품 관리"
   },
   
   {
