@@ -1072,8 +1072,6 @@ body { background:#07111D; color:#EDF2F7; }
   .character-paper { aspect-ratio: 7 / 2; min-height: 0; height: auto; }
   .character-paper .paper-divider { display: none; }
   .character-paper .character-comment { max-height: 2.8em; overflow: hidden; margin: 4px 0 0; font-size: 10px; line-height: 1.4; font-style: italic; color: #52677d; }
-  .character-comment::before { content: "“"; }
-  .character-comment::after { content: "”"; }
 }
 
 .header-authors { grid-column:1 / -1; justify-self:center; color:#EDF2F7; font:500 16px "Noto Sans KR",sans-serif; letter-spacing:.12em; }
@@ -1178,8 +1176,6 @@ body.no-scroll { overflow:hidden; }
     line-height: 1.55;
     white-space: pre-line;
   }
-  .character-paper .character-comment::before { content: "“"; }
-  .character-paper .character-comment::after { content: "”"; }
   .character-track { gap: 0; }
   .character-card {
     flex: 0 0 100%;
