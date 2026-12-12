@@ -1223,3 +1223,9 @@ body.no-scroll { overflow:hidden; }
     line-height: 1.25;
   }
 }
+
+
+/* Keep the launcher above Chrome Android's bottom browser toolbar. */
+@media (max-width: 767px) {
+  .bgm-launcher { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+}
