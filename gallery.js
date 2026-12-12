@@ -58,7 +58,7 @@ window.CHARACTERS = [
     factionLogo: "./images/CELESTE_radio-transparent.png",
     image: "./images/Yoon-Si-woo.png",
     alt: "셀레스테 소속 아나운서",
-    description: "아나운서\n셀레스테 소속\n송출 리더.감염초기진행중"
+    description: "아나운서\n셀레스테 소속 송출리더\n감염 초기 진행중"
   },
     {
     name: "강태오",
