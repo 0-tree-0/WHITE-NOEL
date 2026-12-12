@@ -1372,3 +1372,30 @@ body.no-scroll { overflow:hidden; }
     pointer-events:none !important;
   }
 }
+
+
+/* Show each character's faction emblem above the introduction panel. */
+.faction-logo {
+  display: block;
+  width: min(100%, 180px);
+  height: 92px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+  object-position: center;
+}
+.faction-logo[hidden] { display: none !important; }
+@media (max-width: 767px) {
+  .characters .character-info-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .characters .faction-logo {
+    width: 100%;
+    max-height: 74px;
+    height: 68px;
+    margin: 0;
+  }
+  .characters .character-paper { width: 100%; }
+}
