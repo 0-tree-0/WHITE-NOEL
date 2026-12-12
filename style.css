@@ -1206,3 +1206,20 @@ body.no-scroll { overflow:hidden; }
   .character-card.is-active .character-visual { box-shadow: 0 0 24px rgba(169,193,216,.16); }
 }
 
+
+
+/* Match the compact, left-aligned character note shown in the mobile reference. */
+@media (max-width: 767px) {
+  .character-paper {
+    width: min(42vw, 180px);
+    max-width: none;
+    aspect-ratio: 7 / 2;
+    height: auto;
+    margin: 0 auto 12px 6vw;
+    padding: 6px 9px;
+  }
+  .character-paper p {
+    font-size: 7px;
+    line-height: 1.25;
+  }
+}
