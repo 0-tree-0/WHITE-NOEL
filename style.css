@@ -1473,3 +1473,7 @@ body.no-scroll { overflow:hidden; }
     z-index: 2;
   }
 }
+
+
+/* Remove stale floating autoplay notices from cached page markup. */
+#archive-bgm-hint { display: none !important; }
