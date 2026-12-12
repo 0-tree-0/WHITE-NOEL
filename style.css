@@ -1138,7 +1138,6 @@ body.no-scroll { overflow:hidden; }
 .bgm-song-marker { width:20px; color:#A9C1D8; text-align:center; font:13px "Noto Sans KR",sans-serif; }
 .bgm-ornament-bottom { margin:22px auto -22px; }
 @media(max-width:767px) {
-  .bgm-launcher { width:68px; height:68px; }
   .bgm-overlay { padding:0; }
   .bgm-panel { width:100%; height:100dvh; max-height:100dvh; padding:calc(35px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); border-radius:0; border:0; }
   .bgm-dismiss { top:calc(8px + env(safe-area-inset-top)); right:13px; }
@@ -1225,38 +1224,6 @@ body.no-scroll { overflow:hidden; }
 }
 
 
-/* Dedicated mobile launcher layer: keep it clear of page layers and Chrome controls. */
-@media (max-width: 767px) {
-  body > #bgm-launcher {
-    position: fixed !important;
-    z-index: 2147483647 !important;
-    inset: auto 14px calc(148px + env(safe-area-inset-bottom)) auto !important;
-    display: grid !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: 72px !important;
-    height: 72px !important;
-    border: 2px solid rgba(237,242,247,.95) !important;
-    box-shadow: 0 0 30px rgba(169,193,216,.9), 0 4px 16px rgba(0,0,0,.65) !important;
-    pointer-events: auto !important;
-    touch-action: manipulation;
-  }
-  body > #bgm-launcher::after {
-    content: "BGM";
-    position: absolute;
-    inset: auto 0 0;
-    padding: 3px 0 2px;
-    background: rgba(8,19,33,.82);
-    color: #EDF2F7;
-    font: 600 9px/1 "Noto Sans KR",sans-serif;
-    letter-spacing: .12em;
-    text-align: center;
-    pointer-events: none;
-  }
-}
-
-/* Let the hidden state close the launcher while the playlist is open. */
-body > #bgm-launcher[hidden] { display: none !important; visibility: hidden !important; }
 
 /* Mobile character section: keep the complete note, portrait, and controls in one view. */
 @media (max-width: 767px) {
@@ -1348,4 +1315,64 @@ body > #bgm-launcher[hidden] { display: none !important; visibility: hidden !imp
     visibility: visible;
   }
   .characters .carousel-current-name { min-width: 96px; font-size: 12px; }
+}
+
+/* Mobile character archive: text on the left, full 3:4 portrait on the right. */
+@media (max-width: 767px) {
+  .characters { padding: 18px 0 24px; }
+  .characters .section-heading {
+    display:flex; align-items:baseline; flex-wrap:nowrap; gap:8px;
+    margin:6px 0 14px; white-space:nowrap;
+  }
+  .characters .section-heading h2 {
+    flex:0 0 auto; font-size:24px !important; letter-spacing:.055em;
+  }
+  .characters .section-heading p {
+    flex:0 0 auto; margin:0 !important; font-size:12px !important; white-space:nowrap;
+  }
+  .characters .section-heading p::before { content:"·"; margin-right:7px; color:#91A8BF; }
+  .characters .character-layout {
+    display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+    align-items:center; gap:12px;
+  }
+  .characters .character-info-column { width:auto; min-width:0; }
+  .characters .character-paper {
+    width:100%; max-width:none; min-width:0; min-height:0; height:auto;
+    aspect-ratio:auto; margin:0; padding:10px 11px; display:block;
+  }
+  .characters .character-paper p {
+    display:block; max-height:none !important; overflow:visible !important;
+    margin:0; font-size:12px !important; line-height:1.5; white-space:pre-line;
+  }
+  .characters .character-carousel-column { min-width:0; width:100%; }
+  .characters .character-viewport { width:100%; padding:2px 0 0; }
+  .characters .character-track { gap:0; }
+  .characters .character-card { flex:0 0 100%; width:100%; max-width:100%; min-width:0; }
+  .characters .character-visual {
+    width:100%; height:auto; aspect-ratio:3 / 4; max-height:none; overflow:hidden;
+  }
+  .characters .character-visual img {
+    width:100%; height:100%; max-height:none; object-fit:contain; object-position:center;
+  }
+  .characters .character-name { margin-top:6px; font-size:12px; letter-spacing:.1em; }
+  .characters .carousel-controls {
+    position:relative; z-index:2; justify-content:center; gap:8px; margin-top:8px; padding-bottom:2px;
+  }
+  .characters .carousel-arrow {
+    display:grid !important; place-items:center; flex:0 0 34px;
+    width:34px; height:34px; border:1px solid rgba(169,193,216,.72);
+    background:rgba(8,19,33,.72); color:#EDF2F7; font-size:23px;
+    line-height:1; opacity:1; visibility:visible;
+  }
+  .characters .carousel-current-name { min-width:74px; font-size:11px; letter-spacing:.12em; }
+}
+
+/* Mobile and touch devices have no BGM controls or player. */
+@media (max-width: 767px), (pointer: coarse) {
+  body > #bgm-launcher,
+  body > #bgm-overlay {
+    display:none !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+  }
 }
