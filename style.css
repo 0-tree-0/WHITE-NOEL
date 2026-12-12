@@ -1019,7 +1019,7 @@ main,
 body { background:#07111D; color:#EDF2F7; }
 :root { --night:#081321; --blue:#14283D; --ice:#A9C1D8; --muted-blue:#91A8BF; --frost:#8DA6BF; --ivory:#EDF2F7; --gray:#9BAABD; }
 .scroll-hero { position:relative; min-height:92svh; display:grid; place-items:center; overflow:hidden; background:#081321 url("./images/white-noel-main.png") center/cover no-repeat; }
-.scroll-hero-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,17,29,.58),rgba(7,17,29,.08) 40%,#07111d 100%); }
+.scroll-hero-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,17,29,.18),rgba(7,17,29,.03) 48%,rgba(7,17,29,.36) 100%); }
 .scroll-hero-copy { position:relative; z-index:1; padding:28px; text-align:center; text-shadow:0 2px 20px #07111d; }
 .hero-kicker { color:#91A8BF; letter-spacing:.2em; font-size:9px; }
 .scroll-hero h1 { margin:18px 0; font:400 clamp(48px,12vw,100px)/1 "Cormorant Garamond",serif; letter-spacing:.08em; }
@@ -1362,17 +1362,6 @@ body.no-scroll { overflow:hidden; }
   }
   .characters .carousel-current-name { min-width:74px; font-size:11px; letter-spacing:.12em; }
 }
-
-/* Mobile and touch devices have no BGM controls or player. */
-@media (max-width: 767px), (pointer: coarse) {
-  body > #bgm-launcher,
-  body > #bgm-overlay {
-    display:none !important;
-    visibility:hidden !important;
-    pointer-events:none !important;
-  }
-}
-
 
 /* Show each character's faction emblem above the introduction panel. */
 .faction-logo {
