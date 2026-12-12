@@ -53,10 +53,16 @@ if (characterList) {
     const infoColumn = document.createElement("aside");
     infoColumn.className = "character-info-column";
 
+    const factionLogo = document.createElement("img");
+    factionLogo.className = "faction-logo";
+    factionLogo.alt = "";
+    factionLogo.decoding = "async";
+    factionLogo.hidden = true;
+
     const detailsPanel = document.createElement("section");
     detailsPanel.className = "character-paper";
     detailsPanel.setAttribute("aria-live", "polite");
-    infoColumn.appendChild(detailsPanel);
+    infoColumn.append(factionLogo, detailsPanel);
 
     const carouselColumn = document.createElement("div");
     carouselColumn.className = "character-carousel-column";
@@ -136,6 +142,15 @@ if (characterList) {
 
     function renderDetails(character, index) {
       detailsPanel.innerHTML = "";
+      if (character.factionLogo) {
+        factionLogo.src = character.factionLogo;
+        factionLogo.alt = (character.faction || "세력") + " 로고";
+        factionLogo.hidden = false;
+      } else {
+        factionLogo.removeAttribute("src");
+        factionLogo.alt = "";
+        factionLogo.hidden = true;
+      }
 
       const number = document.createElement("span");
       number.className = "paper-number";
@@ -167,13 +182,7 @@ if (characterList) {
       });
 
       const character = characters[currentIndex];
-      const factionByCharacter = {
-        "권이헌": "REVERIE", "이로운": "REVERIE", "한유담": "REVERIE", "남도하": "REVERIE", "남도혁": "REVERIE",
-        "차도진": "REGRET", "주형진": "REGRET",
-        "윤시우": "CELESTE", "강태오": "CELESTE", "서이현": "CELESTE",
-        "준태향": "DELIGHT", "SNOW": "DELIGHT"
-      };
-      currentName.textContent = factionByCharacter[character.name] || character.name;
+      currentName.textContent = character.faction || character.name;
       renderDetails(character, currentIndex);
 
       requestAnimationFrame(updatePosition);
