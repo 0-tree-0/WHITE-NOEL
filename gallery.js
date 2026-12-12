@@ -49,7 +49,7 @@ window.CHARACTERS = [
     factionLogo: "./images/REGRET_lighter-transparent.png",
     image: "./images/Ju-Hyeong-jin.jpg",
     alt: "리그렛 소속 변호사",
-    description: "변호사\n리그렛 소속\n건강체크·의료물품 관리"
+    description: "리그렛 소속\n건강·의료품 관리"
   },
   
   {
@@ -66,7 +66,7 @@ window.CHARACTERS = [
     factionLogo: "./images/CELESTE_radio-transparent.png",
     image: "./images/Kang-Tae-oh.png",
     alt: "셀레스테 소속 통신 엔지니어",
-    description: "통신 엔지니어\n셀레스테 소속\n송신탑·자가발전기 유지보수"
+    description: "통신 엔지니어\n셀레스테 소속\n송신탑 유지보수"
   },
     {
     name: "서이현",
