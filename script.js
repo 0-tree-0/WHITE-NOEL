@@ -194,238 +194,159 @@ if (characterList) {
 }
 
 
-/* ========================================
-   BGM PLAYER — autoplay attempt + browser-policy fallback
-======================================== */
+/* BGM player rebuilt as an isolated mobile-first component. */
+(() => {
+  const audio = document.getElementById("bgm-audio");
+  const launcher = document.getElementById("bgm-launcher");
+  const overlay = document.getElementById("bgm-overlay");
+  const closeButton = document.getElementById("bgm-dismiss");
+  const playButton = document.getElementById("bgm-play");
+  const playIcon = playButton && playButton.querySelector(".bgm-play-icon");
+  const playLabel = playButton && playButton.querySelector(".bgm-play-label");
+  const title = document.getElementById("bgm-song-title");
+  const status = document.getElementById("bgm-status");
+  const list = document.getElementById("bgm-songs");
+  const seek = document.getElementById("bgm-seek");
+  const elapsed = document.getElementById("bgm-elapsed");
+  const length = document.getElementById("bgm-length");
+  const songs = [
+    "1-Snowlight", "2-White Reverie", "3-Ivory Dream",
+    "4-Somewhere in White", "5-Winter's Hush", "6-Fading White",
+    "7-Melt Away", "8-After the Snowfall", "9-Softly, Nowhere"
+  ];
+  let current = 0;
+  let shuffle = false;
+  let repeat = false;
 
-const audio = document.getElementById("bgm");
-const bgmTitle = document.getElementById("bgm-title");
-const bgmToggle = document.getElementById("bgm-toggle");
-const bgmPrev = document.getElementById("bgm-prev");
-const bgmNext = document.getElementById("bgm-next");
-const bgmVolume = document.getElementById("bgm-volume");
-const bgmOpen = document.getElementById("bgm-open");
+  const songTitle = name => name.replace(/^\d+-/, "");
+  const timeText = value => Number.isFinite(value)
+    ? Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2, "0")
+    : "--:--";
 
-const tracks = [
-  "1-Snowlight",
-  "2-White Reverie",
-  "3-Ivory Dream",
-  "4-Somewhere in White",
-  "5-Winter's Hush",
-  "6-Fading White",
-  "7-Melt Away",
-  "8-After the Snowfall",
-  "9-Softly, Nowhere"
-];
-
-let currentTrack = 0;
-let autoplayStarted = false;
-let autoplayFallbackBound = false;
-
-function updateBgmButton(isPlaying) {
-  if (!bgmToggle) return;
-  const icon = bgmToggle.querySelector(".bgm-play-icon");
-  const label = bgmToggle.querySelector(".bgm-play-label");
-  if (icon) icon.textContent = isPlaying ? "Ⅱ" : "▶";
-  if (label) label.textContent = isPlaying ? "일시정지" : "재생";
-  bgmToggle.setAttribute("aria-label", isPlaying ? "일시정지" : "재생");
-}
-
-function loadTrack(index) {
-  if (!audio) return;
-
-  currentTrack = (index + tracks.length) % tracks.length;
-  const trackName = tracks[currentTrack];
-  audio.src = "./audio/audio/" + encodeURIComponent(trackName) + ".mp3";
-  audio.load();
-
-  if (bgmTitle) {
-    bgmTitle.textContent = trackName.replace(/^\d+-/, "");
-  }
-}
-
-async function playTrack() {
-  if (!audio) return false;
-
-  try {
-    await audio.play();
-    autoplayStarted = true;
-    updateBgmButton(true);
-    return true;
-  } catch (error) {
-    updateBgmButton(false);
-    if (bgmTitle) bgmTitle.textContent = error && error.name === "NotAllowedError" ? "재생 버튼을 눌러주세요" : "음원을 불러오지 못했습니다";
-    console.error("BGM playback failed:", error);
-    return false;
-  }
-}
-
-function bindAutoplayFallback() {
-  if (autoplayFallbackBound) return;
-  autoplayFallbackBound = true;
-
-  const startOnFirstGesture = async () => {
-    if (!audio || !audio.paused) {
-      removeFallbackListeners();
-      return;
-    }
-    const started = await playTrack();
-    if (started) removeFallbackListeners();
-  };
-
-  function removeFallbackListeners() {
-    document.removeEventListener("pointerdown", startOnFirstGesture, true);
-    document.removeEventListener("touchstart", startOnFirstGesture, true);
-    document.removeEventListener("keydown", startOnFirstGesture, true);
+  function paintPlayState(playing) {
+    if (playIcon) playIcon.textContent = playing ? "Ⅱ" : "▶";
+    if (playLabel) playLabel.textContent = playing ? "일시정지" : "재생";
+    if (playButton) playButton.setAttribute("aria-label", playing ? "일시정지" : "재생");
+    renderSongs();
   }
 
-  document.addEventListener("pointerdown", startOnFirstGesture, true);
-  document.addEventListener("touchstart", startOnFirstGesture, true);
-  document.addEventListener("keydown", startOnFirstGesture, true);
-}
+  function renderSongs() {
+    if (!list) return;
+    list.replaceChildren(...songs.map((song, index) => {
+      const row = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "bgm-song" + (index === current ? " is-current" : "");
+      button.setAttribute("aria-current", index === current ? "true" : "false");
+      const marker = document.createElement("span");
+      marker.className = "bgm-song-marker";
+      marker.textContent = index === current && audio && !audio.paused ? "Ⅱ" : "";
+      const name = document.createElement("span");
+      name.textContent = songTitle(song);
+      button.append(marker, name);
+      button.addEventListener("click", () => selectSong(index, true));
+      row.append(button);
+      return row;
+    }));
+  }
 
-if (audio) {
-  audio.volume = bgmVolume ? Number(bgmVolume.value) : 0.4;
-  audio.preload = "auto";
-  loadTrack(0);
+  function selectSong(index, shouldPlay) {
+    current = (index + songs.length) % songs.length;
+    const source = "./audio/audio/" + encodeURIComponent(songs[current]) + ".mp3";
+    audio.src = new URL(source, document.baseURI).href;
+    audio.load();
+    title.textContent = songTitle(songs[current]);
+    seek.value = "0";
+    elapsed.textContent = "0:00";
+    length.textContent = "--:--";
+    if (status) status.textContent = "선택한 곡을 불러오는 중";
+    renderSongs();
+    if (shouldPlay) startPlayback();
+  }
 
-  audio.addEventListener("error", () => {
-    if (bgmTitle) bgmTitle.textContent = "음원을 불러오지 못했습니다";
-  });
-
-  audio.addEventListener("ended", () => {
-    if (playlistShuffle && tracks.length > 1) {
-      let nextTrack = currentTrack;
-      while (nextTrack === currentTrack) nextTrack = Math.floor(Math.random() * tracks.length);
-      loadTrack(nextTrack);
-    } else loadTrack(currentTrack + 1);
-    playTrack();
-  });
-}
-
-if (bgmToggle && audio) {
-  bgmToggle.addEventListener("click", () => {
-    if (audio.paused) {
-      playTrack();
-    } else {
-      audio.pause();
-      updateBgmButton(false);
-    }
-  });
-}
-
-if (bgmPrev) {
-  bgmPrev.addEventListener("click", () => {
-    loadTrack(currentTrack - 1);
-    playTrack();
-  });
-}
-
-if (bgmNext) {
-  bgmNext.addEventListener("click", () => {
-    if (playlistShuffle && tracks.length > 1) {
-      let nextTrack = currentTrack;
-      while (nextTrack === currentTrack) nextTrack = Math.floor(Math.random() * tracks.length);
-      loadTrack(nextTrack);
-    } else loadTrack(currentTrack + 1);
-    playTrack();
-  });
-}
-
-if (bgmVolume && audio) {
-  bgmVolume.addEventListener("input", () => {
-    audio.volume = Number(bgmVolume.value);
-  });
-   if (bgmOpen) {
-  bgmOpen.addEventListener("click", () => {
-const player = document.querySelector(".bgm-player");
-if (!player) return;
-
-const isCollapsed = player.classList.toggle("is-collapsed");
-if (!isCollapsed && audio && audio.paused) playTrack();
-
-    bgmOpen.setAttribute("aria-expanded", String(!isCollapsed));
-    bgmOpen.setAttribute(
-      "aria-label",
-      isCollapsed ? "음악 플레이어 열기" : "음악 플레이어 닫기"
-    );
-  });
-}
-}
-
-
-// Build a selectable playlist for the expanded player.
-const bgmTrackList = document.getElementById("bgm-track-list");
-if (bgmTrackList && typeof tracks !== "undefined") {
-  tracks.forEach((trackName, trackIndex) => {
-    const item = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = trackName.replace(/^\d+-/, "");
-    button.addEventListener("click", () => {
-      loadTrack(trackIndex);
-      playTrack();
-    });
-    item.appendChild(button);
-    bgmTrackList.appendChild(item);
-  });
-}
-
-// Playlist close and keyboard dismissal.
-const bgmClose = document.getElementById("bgm-close");
-if (bgmClose) bgmClose.addEventListener("click", () => {
-  const player = document.querySelector(".bgm-player");
-  if (player) player.classList.add("is-collapsed");
-  const launcher = document.getElementById("bgm-open");
-  if (launcher) { launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    const player = document.querySelector(".bgm-player");
-    if (player && !player.classList.contains("is-collapsed")) {
-      player.classList.add("is-collapsed");
-      const launcher = document.getElementById("bgm-open");
-      if (launcher) launcher.setAttribute("aria-expanded", "false");
+  function startPlayback() {
+    if (!audio) return;
+    audio.volume = 0.75;
+    const result = audio.play();
+    if (result && typeof result.then === "function") {
+      result.then(() => {
+        if (status) status.textContent = "재생 중";
+        paintPlayState(true);
+      }).catch(error => {
+        paintPlayState(false);
+        if (status) status.textContent = error && error.name === "NotAllowedError"
+          ? "재생 버튼을 한 번 더 눌러주세요."
+          : "음원을 불러오지 못했습니다.";
+      });
     }
   }
-});
 
-// Playlist progress, shuffle and repeat.
-const bgmProgress = document.getElementById("bgm-progress");
-const bgmNow = document.getElementById("bgm-current-time");
-const bgmDuration = document.getElementById("bgm-duration");
-const bgmShuffleButton = document.getElementById("bgm-shuffle");
-const bgmRepeatButton = document.getElementById("bgm-repeat");
-let playlistShuffle = false;
-if (bgmProgress && audio) {
-  const formatTime = value => Number.isFinite(value) ? Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2, "0") : "--:--";
-  audio.addEventListener("loadedmetadata", () => { bgmDuration.textContent = formatTime(audio.duration); });
+  function openPlayer() {
+    overlay.hidden = false;
+    launcher.hidden = true;
+    document.body.classList.add("no-scroll");
+    closeButton.focus();
+    if (!audio.src) selectSong(0, false);
+    if (audio.paused) startPlayback();
+  }
+
+  function closePlayer() {
+    overlay.hidden = true;
+    launcher.hidden = false;
+    document.body.classList.remove("no-scroll");
+    launcher.focus();
+  }
+
+  function step(direction) {
+    if (shuffle && direction > 0 && songs.length > 1) {
+      let next = current;
+      while (next === current) next = Math.floor(Math.random() * songs.length);
+      selectSong(next, true);
+    } else selectSong(current + direction, true);
+  }
+
+  launcher.addEventListener("click", openPlayer);
+  closeButton.addEventListener("click", closePlayer);
+  overlay.addEventListener("click", event => { if (event.target === overlay) closePlayer(); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !overlay.hidden) closePlayer();
+  });
+  playButton.addEventListener("click", () => {
+    if (audio.paused) startPlayback();
+    else audio.pause();
+  });
+  document.getElementById("bgm-previous").addEventListener("click", () => step(-1));
+  document.getElementById("bgm-next").addEventListener("click", () => step(1));
+  document.getElementById("bgm-shuffle").addEventListener("click", event => {
+    shuffle = !shuffle;
+    event.currentTarget.setAttribute("aria-pressed", String(shuffle));
+    event.currentTarget.setAttribute("aria-label", "셔플 " + (shuffle ? "켜짐" : "꺼짐"));
+  });
+  document.getElementById("bgm-repeat").addEventListener("click", event => {
+    repeat = !repeat;
+    audio.loop = repeat;
+    event.currentTarget.setAttribute("aria-pressed", String(repeat));
+    event.currentTarget.setAttribute("aria-label", "반복 " + (repeat ? "켜짐" : "꺼짐"));
+  });
+  seek.addEventListener("input", () => {
+    if (audio.duration > 0) audio.currentTime = audio.duration * Number(seek.value) / 100;
+  });
+  audio.addEventListener("loadedmetadata", () => { length.textContent = timeText(audio.duration); });
   audio.addEventListener("timeupdate", () => {
     if (audio.duration > 0) {
-      bgmProgress.value = String(audio.currentTime / audio.duration * 100);
-      bgmNow.textContent = formatTime(audio.currentTime);
-      bgmDuration.textContent = formatTime(audio.duration);
+      seek.value = String(audio.currentTime / audio.duration * 100);
+      elapsed.textContent = timeText(audio.currentTime);
+      length.textContent = timeText(audio.duration);
     }
   });
-  bgmProgress.addEventListener("input", () => {
-    if (audio.duration > 0) audio.currentTime = audio.duration * Number(bgmProgress.value) / 100;
+  audio.addEventListener("play", () => paintPlayState(true));
+  audio.addEventListener("pause", () => paintPlayState(false));
+  audio.addEventListener("error", () => {
+    if (status) status.textContent = "음원을 불러오지 못했습니다.";
   });
-}
-if (bgmShuffleButton) bgmShuffleButton.addEventListener("click", () => {
-  playlistShuffle = !playlistShuffle;
-  bgmShuffleButton.setAttribute("aria-pressed", String(playlistShuffle));
-  bgmShuffleButton.setAttribute("aria-label", "셔플 " + (playlistShuffle ? "켜짐" : "꺼짐"));
-});
-if (bgmRepeatButton && audio) bgmRepeatButton.addEventListener("click", () => {
-  audio.loop = !audio.loop;
-  bgmRepeatButton.setAttribute("aria-pressed", String(audio.loop));
-  bgmRepeatButton.setAttribute("aria-label", "반복 " + (audio.loop ? "켜짐" : "꺼짐"));
-});
-
-
-
-
-
-
-
+  audio.addEventListener("ended", () => {
+    if (!repeat) step(1);
+  });
+  selectSong(0, false);
+})();
 
