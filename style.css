@@ -1483,3 +1483,9 @@ body.no-scroll { overflow:hidden; }
 @media (max-width: 767px) {
   .scroll-hero::after { filter: brightness(1.2) saturate(1.08); }
 }
+
+
+/* Trial: use the original solid night backdrop on mobile. */
+@media (max-width: 767px) {
+  .scroll-hero::before { display: none !important; }
+}
