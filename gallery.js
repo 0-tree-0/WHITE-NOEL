@@ -2,62 +2,95 @@
 // 소개 문구는 실제 설정에 맞게 자유롭게 수정하세요.
 window.CHARACTERS = [
   {
-    name: "권이헌",\n    faction: "REVERIE",\n    factionLogo: "./images/REVERIE_perfume.png",\n    image: "./images/Kwon-Lee-heon.jpg",
+    name: "권이헌",
+    faction: "REVERIE",
+    factionLogo: "./images/REVERIE_perfume.png",
+    image: "./images/Kwon-Lee-heon.jpg",
     alt: "레버리 소속 경찰",
     description: "권이현 경찰\n레버리의 수장\n세력 운영·질서 유지"
   },
 
   {
-    name: "이로운",\n    faction: "REVERIE",\n    factionLogo: "./images/REVERIE_perfume.png",\n    image: "./images/Lee-Ro-woon.jpg",
+    name: "이로운",
+    faction: "REVERIE",
+    factionLogo: "./images/REVERIE_perfume.png",
+    image: "./images/Lee-Ro-woon.jpg",
     alt: "레버리 소속 의사",
     description: "이로운 의사\n레버리 소속\n의료 지원·감염 연구"
   },
   {
-    name: "한유담",\n    faction: "REVERIE",\n    factionLogo: "./images/REVERIE_perfume.png",\n    image: "./images/Han-Yu-dam.jpg",
+    name: "한유담",
+    faction: "REVERIE",
+    factionLogo: "./images/REVERIE_perfume.png",
+    image: "./images/Han-Yu-dam.jpg",
     alt: "레버리 소속 백화점 직원",
     description: "한유담 백화점 직원\n레버리 소속\n물자·공동체 생활 관리"
   },
 
   {
-    name: "남도하",\n    faction: "REVERIE",\n    factionLogo: "./images/REVERIE_perfume.png",\n    image: "./images/Nam-Do-ha.jpg",
+    name: "남도하",
+    faction: "REVERIE",
+    factionLogo: "./images/REVERIE_perfume.png",
+    image: "./images/Nam-Do-ha.jpg",
     alt: "레버리 소속 구조대원",
     description: "남도하 구조대원\n레버리 소속\n의료 지원·감염 연구"
   },
   {
-    name: "차도진",\n    faction: "REGRET",\n    factionLogo: "./images/REGRET_lighter.png",\n    image: "./images/Cha-Do-jin.jpg",
+    name: "차도진",
+    faction: "REGRET",
+    factionLogo: "./images/REGRET_lighter.png",
+    image: "./images/Cha-Do-jin.jpg",
     alt: "리그렛 소속 응급의학과 전문의",
     description: "차도진 응급의학과 전문의\n리그렛 소속\n상황·기록"
   },
  {
-    name: "주형진",\n    faction: "REGRET",\n    factionLogo: "./images/REGRET_lighter.png",\n    image: "./images/Ju-Hyeong-jin.jpg",
+    name: "주형진",
+    faction: "REGRET",
+    factionLogo: "./images/REGRET_lighter.png",
+    image: "./images/Ju-Hyeong-jin.jpg",
     alt: "리그렛 소속 변호사",
     description: "주형진 변호사\n리그렛 소속\n건강체크·의료물품 관리"
   },
   
   {
-    name: "윤시우",\n    faction: "CELESTE",\n    factionLogo: "./images/CELESTE_radio.png",\n    image: "./images/Yoon-Si-woo.png",
+    name: "윤시우",
+    faction: "CELESTE",
+    factionLogo: "./images/CELESTE_radio.png",
+    image: "./images/Yoon-Si-woo.png",
     alt: "셀레스테 소속 아나운서",
     description: "윤시우 아나운서\n셀레스테 소속\n송출 리더.감염초기진행중"
   },
     {
-    name: "강태오",\n    faction: "CELESTE",\n    factionLogo: "./images/CELESTE_radio.png",\n    image: "./images/Kang-Tae-oh.png",
+    name: "강태오",
+    faction: "CELESTE",
+    factionLogo: "./images/CELESTE_radio.png",
+    image: "./images/Kang-Tae-oh.png",
     alt: "셀레스테 소속 통신 엔지니어",
     description: "강태오 통신 엔지니어\n셀레스테 소속\n송신탑·자가발전기 유지보수"
   },
     {
-    name: "서이현",\n    faction: "CELESTE",\n    factionLogo: "./images/CELESTE_radio.png",\n    image: "./images/Seo-I-hyeon.png",
+    name: "서이현",
+    faction: "CELESTE",
+    factionLogo: "./images/CELESTE_radio.png",
+    image: "./images/Seo-I-hyeon.png",
     alt: "셀레스테 소속 정찰/기록 담당",
     description: "서이현 정찰/기록 담당\n셀레스테 소속\n물자·무전사연 충당"
   },
    
   {
-    name: "준태향",\n    faction: "DELIGHT",\n    factionLogo: "./images/DELIGHT_vaccine.png",\n    image: "./images/BLUE_3.png",
+    name: "준태향",
+    faction: "DELIGHT",
+    factionLogo: "./images/DELIGHT_vaccine.png",
+    image: "./images/BLUE_3.png",
     alt: "딜라이트 소속 응급차 구급대원",
     description: "준태향 응급차 구급 대원\n딜라이트소속\n병원 체계 존속·생존"
   },
   
   {
-    name: "SNOW",\n    faction: "DELIGHT",\n    factionLogo: "./images/DELIGHT_vaccine.png",\n    image: "./images/SONW-2.png",
+    name: "SNOW",
+    faction: "DELIGHT",
+    factionLogo: "./images/DELIGHT_vaccine.png",
+    image: "./images/SONW-2.png",
     alt: "무소속",
     description: "SNOW 트리톤 출신 인외\n약속을 지키는것...\n근데 왜...."
   }
