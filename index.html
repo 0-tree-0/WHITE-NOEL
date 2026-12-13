@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=mobile-quote-35">
-  <link rel="stylesheet" href="./bgm.css?v=mobile-quote-35">
+  <link rel="stylesheet" href="./style.css?v=character-popup-36">
+  <link rel="stylesheet" href="./bgm.css?v=character-popup-36">
 </head>
 
 <body>
@@ -130,12 +130,24 @@
   </section>
 </div>
 
+  <div class="character-popup" id="character-popup" hidden>
+    <section class="character-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="character-popup-heading">
+      <button class="character-popup-close" id="character-popup-close" type="button" aria-label="이미지 닫기">×</button>
+      <div class="character-popup-faction">
+        <h2 id="character-popup-heading">❄ ZETA 만나러가기 ❄</h2>
+        <span class="character-popup-arrow" aria-hidden="true">⬇︎</span>
+        <img src="./images/REGRET_lighter-transparent.png" alt="리그렛 소속 로고">
+      </div>
+      <img class="character-popup-image" id="character-popup-image" alt="">
+    </section>
+  </div>
+
   <!-- CHARACTER DATA -->
-  <script src="./gallery.js?v=mobile-quote-35"></script>
+  <script src="./gallery.js?v=character-popup-36"></script>
 
   <!-- CHARACTER DISPLAY + BGM PLAYER -->
-  <script src="./script.js?v=mobile-quote-35"></script>
-  <script src="./bgm.js?v=mobile-quote-35"></script>
+  <script src="./script.js?v=character-popup-36"></script>
+  <script src="./bgm.js?v=character-popup-36"></script>
 
 </body>
 </html>
