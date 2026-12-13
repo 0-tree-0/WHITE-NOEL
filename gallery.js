@@ -40,6 +40,7 @@ window.CHARACTERS = [
     faction: "REGRET",
     factionLogo: "./images/REGRET_lighter-transparent.png",
     image: "./images/Cha-Do-jin2.png",
+    popupImage: "./images/Cha-Do-jin3.jpg",
     alt: "리그렛 소속 응급의학과 전문의",
     description: "응급의학과 전문의\n리그렛 소속\n상황·기록"
   },
@@ -48,6 +49,7 @@ window.CHARACTERS = [
     faction: "REGRET",
     factionLogo: "./images/REGRET_lighter-transparent.png",
     image: "./images/Ju-Hyeong-jin2.png",
+    popupImage: "./images/Ju-Hyeong-jin3.jpg",
     alt: "리그렛 소속 변호사",
     description: "변호사\n리그렛 소속\n건강·의료품 관리"
   },
