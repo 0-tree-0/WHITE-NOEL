@@ -37,6 +37,35 @@ const characters = Array.isArray(window.CHARACTERS)
   ? window.CHARACTERS
   : [];
 
+
+const characterPopup = document.getElementById("character-popup");
+const characterPopupImage = document.getElementById("character-popup-image");
+const characterPopupClose = document.getElementById("character-popup-close");
+
+function openCharacterPopup(character) {
+  if (!characterPopup || !characterPopupImage || !character.popupImage) return;
+  characterPopupImage.src = character.popupImage;
+  characterPopupImage.alt = character.name + " 캐릭터 이미지";
+  characterPopup.hidden = false;
+  document.body.classList.add("character-popup-open");
+  characterPopupClose?.focus();
+}
+
+function closeCharacterPopup() {
+  if (!characterPopup || characterPopup.hidden) return;
+  characterPopup.hidden = true;
+  characterPopupImage?.removeAttribute("src");
+  document.body.classList.remove("character-popup-open");
+}
+
+characterPopupClose?.addEventListener("click", closeCharacterPopup);
+characterPopup?.addEventListener("click", (event) => {
+  if (event.target === characterPopup) closeCharacterPopup();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeCharacterPopup();
+});
+
 const characterList = document.getElementById("character-list");
 
 if (characterList) {
@@ -135,7 +164,10 @@ if (characterList) {
       card.append(visual, name);
       track.appendChild(card);
 
-      visual.addEventListener("click", () => selectCharacter(index));
+      visual.addEventListener("click", () => {
+        selectCharacter(index);
+        if (character.popupImage) openCharacterPopup(character);
+      });
     });
 
     const cards = Array.from(track.children);
