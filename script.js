@@ -40,12 +40,25 @@ const characters = Array.isArray(window.CHARACTERS)
 
 const characterPopup = document.getElementById("character-popup");
 const characterPopupImage = document.getElementById("character-popup-image");
+const characterPopupLogo = document.getElementById("character-popup-logo");
 const characterPopupClose = document.getElementById("character-popup-close");
 
 function openCharacterPopup(character) {
-  if (!characterPopup || !characterPopupImage || !character.popupImage) return;
-  characterPopupImage.src = character.popupImage;
+  if (!characterPopup || !characterPopupImage) return;
+  const factionColors = {
+    REVERIE: "#d8c8ef",
+    REGRET: "#efadb3",
+    CELESTE: "#b7d6ff",
+    DELIGHT: "#b6e4c2"
+  };
+  characterPopup.dataset.faction = character.faction || "";
+  characterPopup.style.setProperty("--popup-accent", factionColors[character.faction] || "#d8e2ee");
+  characterPopupImage.src = character.popupImage || character.image;
   characterPopupImage.alt = character.name + " 캐릭터 이미지";
+  if (characterPopupLogo) {
+    characterPopupLogo.src = character.factionLogo || "";
+    characterPopupLogo.alt = (character.faction || "세력") + " 소속 로고";
+  }
   characterPopup.hidden = false;
   document.body.classList.add("character-popup-open");
   characterPopupClose?.focus();
@@ -166,7 +179,7 @@ if (characterList) {
 
       visual.addEventListener("click", () => {
         selectCharacter(index);
-        if (character.popupImage) openCharacterPopup(character);
+        openCharacterPopup(character);
       });
     });
 
