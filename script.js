@@ -343,3 +343,20 @@ if (characterList) {
   const count = document.getElementById("mobile-entry-record-count");
   if (count) count.textContent = String(characters.length).padStart(2, "0") + " RECORDS";
 })();
+
+
+/* Open the REVERIE outpost introduction from its mobile intro emblem. */
+(() => {
+  const trigger = document.getElementById("mobile-reverie-logo");
+  const detail = document.getElementById("mobile-reverie-detail");
+  const back = document.getElementById("mobile-reverie-back");
+  if (!trigger || !detail || !back) return;
+  trigger.addEventListener("click", () => {
+    detail.hidden = false;
+    back.focus({ preventScroll:true });
+  });
+  back.addEventListener("click", () => {
+    detail.hidden = true;
+    trigger.focus({ preventScroll:true });
+  });
+})();
