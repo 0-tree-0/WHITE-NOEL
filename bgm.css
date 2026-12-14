@@ -217,3 +217,17 @@
     bottom: max(36px, calc(env(safe-area-inset-bottom) + 22px));
   }
 }
+
+
+/* Show BGM(ON) and its snowflake launcher over the mobile entry gate. */
+@media (max-width: 767px) {
+  body.mobile-entry-active .archive-bgm-launcher-wrap {
+    z-index:2147483600;
+    top:calc(16px + env(safe-area-inset-top));
+    right:max(14px,env(safe-area-inset-right));
+    bottom:auto;
+  }
+  body.mobile-entry-active .archive-bgm-overlay {
+    z-index:2147483640;
+  }
+}
