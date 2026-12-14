@@ -377,3 +377,20 @@ if (characterList) {
     trigger.focus({ preventScroll:true });
   });
 })();
+
+
+/* Open the CELESTE broadcast station introduction from its intro emblem. */
+(() => {
+  const trigger = document.getElementById("mobile-celeste-logo");
+  const detail = document.getElementById("mobile-celeste-detail");
+  const back = document.getElementById("mobile-celeste-back");
+  if (!trigger || !detail || !back) return;
+  trigger.addEventListener("click", () => {
+    detail.hidden = false;
+    back.focus({ preventScroll:true });
+  });
+  back.addEventListener("click", () => {
+    detail.hidden = true;
+    trigger.focus({ preventScroll:true });
+  });
+})();
