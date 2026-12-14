@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=world-heading-mobile-39">
-  <link rel="stylesheet" href="./bgm.css?v=world-heading-mobile-39">
+  <link rel="stylesheet" href="./style.css?v=bgm-caption-40">
+  <link rel="stylesheet" href="./bgm.css?v=bgm-caption-40">
 </head>
 
 <body>
@@ -99,9 +99,12 @@
     <span>END OF ARCHIVE</span>
   </footer>
 
-<button class="archive-bgm-launcher" id="archive-bgm-launcher" type="button" aria-label="BGM 플레이어 열기" aria-controls="archive-bgm-overlay">
-  <img src="./images/bgm-crystal-button.jpg" alt="">
-</button>
+<div class="archive-bgm-launcher-wrap">
+  <span class="archive-bgm-caption" aria-hidden="true">BGM(ON)</span>
+  <button class="archive-bgm-launcher" id="archive-bgm-launcher" type="button" aria-label="BGM 플레이어 열기" aria-controls="archive-bgm-overlay">
+    <img src="./images/bgm-crystal-button.jpg" alt="">
+  </button>
+</div>
 <div class="archive-bgm-overlay" id="archive-bgm-overlay" hidden>
   <section class="archive-bgm-panel" role="dialog" aria-modal="true" aria-labelledby="archive-bgm-heading">
     <button class="archive-bgm-close" id="archive-bgm-close" type="button" aria-label="플레이어 닫기">×</button>
@@ -143,11 +146,11 @@
   </div>
 
   <!-- CHARACTER DATA -->
-  <script src="./gallery.js?v=world-heading-mobile-39"></script>
+  <script src="./gallery.js?v=bgm-caption-40"></script>
 
   <!-- CHARACTER DISPLAY + BGM PLAYER -->
-  <script src="./script.js?v=world-heading-mobile-39"></script>
-  <script src="./bgm.js?v=world-heading-mobile-39"></script>
+  <script src="./script.js?v=bgm-caption-40"></script>
+  <script src="./bgm.js?v=bgm-caption-40"></script>
 
 </body>
 </html>
