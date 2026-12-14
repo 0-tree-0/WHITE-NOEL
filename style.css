@@ -1905,3 +1905,49 @@ body.character-popup-open { overflow: hidden; }
     -webkit-backdrop-filter: blur(3px);
   }
 }
+
+
+/* Intro prompt and four temporary faction emblems, mobile only. */
+@media (max-width: 767px) {
+  .mobile-faction-prompt {
+    width:min(100%, 360px);
+    margin:0 auto 16px;
+    color:#edf2f7;
+    text-align:center;
+    text-shadow:0 2px 14px rgba(4,10,18,.78);
+  }
+  .mobile-faction-prompt p {
+    margin:0;
+    font:400 13px/1.8 "Noto Sans KR",sans-serif;
+    letter-spacing:.015em;
+    word-break:keep-all;
+  }
+  .mobile-faction-prompt p + p {
+    margin-top:6px;
+    color:#d5e2ee;
+    font:italic 14px/1.65 "Cormorant Garamond","Noto Sans KR",serif;
+    letter-spacing:.035em;
+  }
+  .mobile-intro-factions {
+    width:min(100%, 320px);
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:center;
+    justify-items:center;
+    gap:clamp(7px,3vw,14px);
+    margin:0 auto 18px;
+  }
+  .mobile-intro-factions img {
+    display:block;
+    width:100%;
+    max-width:58px;
+    height:58px;
+    object-fit:contain;
+    filter:drop-shadow(0 2px 10px rgba(4,10,18,.62));
+  }
+}
+@media (max-width: 360px) {
+  .mobile-faction-prompt p { font-size:12px; }
+  .mobile-intro-factions { margin-bottom:14px; }
+  .mobile-intro-factions img { height:50px; }
+}
