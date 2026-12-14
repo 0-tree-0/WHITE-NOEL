@@ -653,7 +653,7 @@ main,
    화면 너비 767px 이하
    ================================================== */
 
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
 
   /* 모바일 기본 화면 */
   html,
@@ -1060,14 +1060,14 @@ body { background:#07111D; color:#EDF2F7; }
 .scroll-hero-copy { position:absolute; inset:auto 0 calc(30px + env(safe-area-inset-bottom)); padding:0 20px; }
 .scroll-hero .hero-down { background:rgba(8,19,33,.48); backdrop-filter:blur(6px); }
 
-@media (max-width: 700px) {
+@media (max-width: 10000px) {
   .characters .section-heading h2 { font-size: 25px !important; letter-spacing: .09em; }
   .characters .section-heading p { font-size: 11px !important; }
   .world-copy h1 { font-size: 26px !important; }
 }
 
 /* Compact mobile character note: short 7:2 card, name once, comment once. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .character-paper { aspect-ratio: 7 / 2; min-height: 0; height: auto; }
   .character-paper .paper-divider { display: none; }
   .character-paper .character-comment { max-height: 2.8em; overflow: hidden; margin: 4px 0 0; font-size: 10px; line-height: 1.4; font-style: italic; color: #52677d; }
@@ -1075,7 +1075,7 @@ body { background:#07111D; color:#EDF2F7; }
 
 .header-authors { grid-column:1 / -1; justify-self:center; color:#EDF2F7; font:500 16px "Noto Sans KR",sans-serif; letter-spacing:.12em; }
 .header-authors i { padding:0 7px; color:#A9C1D8; font:16px "Cormorant Garamond",serif; font-style:normal; }
-@media (max-width:767px) {
+@media (max-width: 10000px) {
   .site-header { grid-template-rows:auto auto auto; }
   .header-authors { margin-top:-3px; font-size:11px; letter-spacing:.06em; white-space:nowrap; }
   .header-authors i { padding:0 4px; font-size:13px; }
@@ -1086,13 +1086,13 @@ body { background:#07111D; color:#EDF2F7; }
 
 /* Keep the image based music launcher large and clickable on every viewport. */
 .site-header nav .bgm-open { width:76px !important; height:76px !important; flex:0 0 76px !important; background-image:url("./images/bgm-crystal-button.jpg") !important; background-position:center !important; background-size:cover !important; border:0 !important; border-radius:22% !important; color:transparent !important; }
-@media (max-width:767px) { .site-header nav .bgm-open { width:66px !important; height:66px !important; flex:0 0 66px !important; } }
+@media (max-width: 10000px) { .site-header nav .bgm-open { width:66px !important; height:66px !important; flex:0 0 66px !important; } }
 
 /* Large, clearly labeled play control in the playlist. */
 .bgm-player:not(.is-collapsed) #bgm-toggle { width:68px; height:68px; flex:0 0 68px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border:1px solid #EDF2F7; border-radius:50%; background:rgba(145,168,191,.12); font-size:0; }
 .bgm-play-icon { font-size:25px; line-height:1; }
 .bgm-play-label { font:500 9px/1.2 "Noto Sans KR",sans-serif; letter-spacing:.04em; }
-@media (max-width:767px) { .bgm-player:not(.is-collapsed) #bgm-toggle { width:68px !important; height:68px !important; flex-basis:68px !important; } }
+@media (max-width: 10000px) { .bgm-player:not(.is-collapsed) #bgm-toggle { width:68px !important; height:68px !important; flex-basis:68px !important; } }
 
 /* Keep the fixed BGM controls above the main content hit layer. */
 .site-header { z-index:40 !important; }
@@ -1134,7 +1134,7 @@ body.no-scroll { overflow:hidden; }
 .bgm-song.is-current { background:rgba(145,168,191,.17); }
 .bgm-song-marker { width:20px; color:#A9C1D8; text-align:center; font:13px "Noto Sans KR",sans-serif; }
 .bgm-ornament-bottom { margin:22px auto -22px; }
-@media(max-width:767px) {
+@media (max-width: 10000px) {
   .bgm-overlay { padding:0; }
   .bgm-panel { width:100%; height:100dvh; max-height:100dvh; padding:calc(35px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); border-radius:0; border:0; }
   .bgm-dismiss { top:calc(8px + env(safe-area-inset-top)); right:13px; }
@@ -1145,7 +1145,7 @@ body.no-scroll { overflow:hidden; }
 }
 
 /* Mobile layout follow-up: preserve the art and let content set its own height. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .scroll-hero {
     background-size: 100% auto;
     background-position: center center;
@@ -1203,7 +1203,7 @@ body.no-scroll { overflow:hidden; }
 
 
 /* Match the compact, left-aligned character note shown in the mobile reference. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .character-paper {
     width: min(42vw, 180px);
     max-width: none;
@@ -1221,7 +1221,7 @@ body.no-scroll { overflow:hidden; }
 
 
 /* Mobile character section: keep the complete note, portrait, and controls in one view. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .characters {
     padding-top: 18px;
     padding-bottom: 24px;
@@ -1313,7 +1313,7 @@ body.no-scroll { overflow:hidden; }
 }
 
 /* Mobile character archive: text on the left, full 3:4 portrait on the right. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .characters { padding: 18px 0 24px; }
   .characters .section-heading {
     display:flex; align-items:baseline; flex-wrap:nowrap; gap:8px;
@@ -1372,7 +1372,7 @@ body.no-scroll { overflow:hidden; }
   object-position: center;
 }
 .faction-logo[hidden] { display: none !important; }
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .characters .character-info-column {
     display: flex;
     flex-direction: column;
@@ -1401,7 +1401,7 @@ body.no-scroll { overflow:hidden; }
   white-space: nowrap;
 }
 .faction-tagline[hidden] { display: none !important; }
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .characters .faction-tagline {
     font-size: 10px;
     letter-spacing: .025em;
@@ -1428,12 +1428,12 @@ body.no-scroll { overflow:hidden; }
 .faction-arrow[data-faction="REGRET"] { color: #efadb3; }
 .faction-arrow[data-faction="CELESTE"] { color: #b7d6ff; }
 .faction-arrow[data-faction="DELIGHT"] { color: #b6e4c2; }
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .characters .faction-arrow { font-size: 16px; margin: 0 0 2px; }
 }
 
 /* Keep the page background inside the mobile viewport; the carousel remains horizontal. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .ambient-two {
     width: 180px;
     height: 180px;
@@ -1445,7 +1445,7 @@ body.no-scroll { overflow:hidden; }
 
 /* Mobile hero: keep the full, sharp artwork visible and fill its tall letterbox
    with a softly blurred version of the same artwork instead of a flat dark field. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .scroll-hero {
     isolation: isolate;
     background-color: #081321;
@@ -1480,19 +1480,19 @@ body.no-scroll { overflow:hidden; }
 
 
 /* Mobile only: lift the brightness of the sharp foreground artwork as well. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .scroll-hero::after { filter: brightness(1.2) saturate(1.08); }
 }
 
 
 /* Trial: use the original solid night backdrop on mobile. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .scroll-hero::before { display: none !important; }
 }
 
 
 /* Place the story line in the open band above the mobile hero artwork. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .scroll-hero > .hero-quote {
     display: block !important;
     position: absolute;
@@ -1613,7 +1613,7 @@ body.character-popup-open { overflow: hidden; }
   border: 1px solid color-mix(in srgb, var(--popup-accent) 45%, transparent);
   box-shadow: 0 12px 36px rgba(0,0,0,.25);
 }
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .character-popup { padding: 12px; }
   .character-popup-dialog {
     gap: 10px;
@@ -1626,7 +1626,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Keep the mobile world heading on a single line. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .world-copy h1 {
     font-size: clamp(17px, 5.5vw, 21px) !important;
     letter-spacing: .045em;
@@ -1687,7 +1687,7 @@ body.character-popup-open { overflow: hidden; }
   text-align: center;
   word-break: keep-all;
 }
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .character-popup-profile { padding: 12px; }
   .character-popup-facts { grid-template-columns: 1fr; gap: 6px; }
   .character-popup-fact { padding: 8px 10px; }
@@ -1699,7 +1699,7 @@ body.character-popup-open { overflow: hidden; }
 
 /* Mobile-only opening screen inspired by the new WHITE NOËL direction. */
 .mobile-intro { display:none; }
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .site-header {
     position:absolute;
     z-index:8;
@@ -1859,7 +1859,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Keep the mobile opening artwork clear of centered headline text. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .mobile-intro-kicker,
   .mobile-intro-content h1,
   .mobile-intro-quote {
@@ -1869,7 +1869,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Subtle WHITE NOËL navy tile behind the mobile portrait icons. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .mobile-character-portraits {
     padding: 10px 8px;
     border: 1px solid rgba(169, 193, 216, .18);
@@ -1882,7 +1882,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Place the mobile faction entry control at bottom center. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .mobile-intro-enter {
     position: absolute;
     z-index: 4;
@@ -1895,7 +1895,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Match the mobile header backdrop to the translucent portrait tile. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .site-header {
     border: 1px solid rgba(169, 193, 216, .18);
     border-top: 0;
@@ -1908,7 +1908,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Intro prompt and four temporary faction emblems, mobile only. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .mobile-faction-prompt {
     width:min(100%, 360px);
     margin:0 auto 16px;
@@ -1954,7 +1954,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Tighten the mobile header and keep it clear of artwork lettering. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .site-header {
     padding-top: calc(4px + env(safe-area-inset-top));
     padding-bottom: 6px;
@@ -1973,7 +1973,7 @@ body.character-popup-open { overflow: hidden; }
 /* Separate mobile-only navy intro gate before the homepage. */
 .mobile-entry-gate { display:none; }
 .mobile-entry-gate[hidden] { display:none !important; }
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   body.mobile-entry-active { overflow:hidden; }
   .mobile-entry-gate {
     position:fixed;
@@ -2047,7 +2047,7 @@ body.character-popup-open { overflow: hidden; }
 
 /* Additional REVERIE emblem beneath the faction map on mobile. */
 .world-reverie-logo { display:none; }
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .world-reverie-logo {
     display:block;
     width:min(42vw, 170px);
@@ -2061,7 +2061,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Place the mobile intro message and logos above a separate portrait tray. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .mobile-entry-gate { padding:0; }
   .mobile-entry-content {
     height:100%;
@@ -2086,7 +2086,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Finish the mobile entry gate with its Seoul record artwork and archive tray. */
-@media (max-width: 767px) {
+@media (max-width: 10000px) {
   .mobile-entry-gate {
     background:#081321 url("./images/INTRO.png") center / cover no-repeat;
   }
@@ -2167,7 +2167,7 @@ body.character-popup-open { overflow: hidden; }
 }
 .mobile-entry-logo-button img { display:block; width:100%; height:100%; object-fit:contain; }
 .mobile-faction-detail[hidden] { display:none !important; }
-@media (max-width:767px) {
+@media (max-width: 10000px) {
   .mobile-faction-detail {
     position:absolute; inset:0; z-index:2; display:grid; place-items:center;
     overflow:auto; padding:calc(58px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
@@ -2210,7 +2210,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* REGRET outpost screen uses the faction's red artwork and accents. */
-@media (max-width:767px) {
+@media (max-width: 10000px) {
   .mobile-faction-detail-regret {
     background:
       linear-gradient(180deg,rgba(39,10,16,.52),rgba(20,7,13,.91)),
@@ -2231,7 +2231,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* CELESTE radio station introduction in the faction's ice blue palette. */
-@media (max-width:767px) {
+@media (max-width: 10000px) {
   .mobile-faction-detail-celeste {
     background:
       linear-gradient(180deg,rgba(8,24,42,.5),rgba(6,14,26,.91)),
@@ -2252,7 +2252,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Match the requested red-toned station backdrop for the CELESTE entry. */
-@media (max-width:767px) {
+@media (max-width: 10000px) {
   .mobile-faction-detail-celeste {
     background:
       linear-gradient(180deg,rgba(39,10,16,.52),rgba(20,7,13,.91)),
@@ -2273,7 +2273,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* DELIGHT hospital outpost screen in deep green. */
-@media (max-width:767px) {
+@media (max-width: 10000px) {
   .mobile-faction-detail-delight {
     background:
       linear-gradient(180deg,rgba(5,30,23,.55),rgba(5,17,15,.92)),
@@ -2294,7 +2294,7 @@ body.character-popup-open { overflow: hidden; }
 
 
 /* Use CELESTE's original blue palette and image. */
-@media (max-width:767px) {
+@media (max-width: 10000px) {
   .mobile-faction-detail-celeste {
     background:
       linear-gradient(180deg,rgba(8,24,42,.5),rgba(6,14,26,.91)),
@@ -2320,4 +2320,22 @@ body.character-popup-open { overflow: hidden; }
     margin:12px auto 0;
     padding:7px 14px;
   }
+}
+
+
+/* Desktop presents the same narrow, vertical composition as the mobile site. */
+@media (min-width:768px) {
+  .site-header {
+    left:50%;
+    width:min(calc(100% - 32px),520px);
+    max-width:520px;
+    transform:translateX(-50%);
+  }
+  main,
+  .site-footer {
+    width:min(100%,520px);
+    max-width:520px;
+    margin-inline:auto;
+  }
+  .mobile-entry-gate { padding-inline:24px; }
 }
