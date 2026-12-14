@@ -231,3 +231,16 @@
     z-index:2147483640;
   }
 }
+
+
+/* Align the BGM label and snowflake button to the right edge. */
+.archive-bgm-launcher-wrap {
+  right:max(10px, env(safe-area-inset-right));
+  align-items:flex-end;
+}
+@media (max-width: 767px) {
+  body.mobile-entry-active .archive-bgm-launcher-wrap {
+    right:max(10px, env(safe-area-inset-right));
+    align-items:flex-end;
+  }
+}
