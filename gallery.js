@@ -82,8 +82,8 @@ window.CHARACTERS = [
     factionLogo: "./images/CELESTE_radio-transparent.png",
     image: "./images/Seo-I-hyeon.png",
     popupImage: "./images/Seo-I-hyeon2.png",
-    alt: "셀레스테 소속 정찰/기록 담당",
-    description: "정찰/기록 담당\n셀레스테 소속\n물자·무전사연 충당"
+    alt: "셀레스테 소속 우체부",
+    description: "우체부\n셀레스테 소속\사연배달·전달·정찰"
   },
    
   {
