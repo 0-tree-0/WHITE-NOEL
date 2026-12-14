@@ -273,6 +273,32 @@ if (characterList) {
       requestAnimationFrame(updatePosition);
     }
 
+    const portraitNav = document.getElementById("mobile-character-portraits");
+    if (portraitNav) {
+      characters.forEach((character, index) => {
+        const portraitButton = document.createElement("button");
+        portraitButton.type = "button";
+        portraitButton.className = "mobile-character-portrait";
+        portraitButton.setAttribute("aria-label", character.name + " 기록 열기");
+        const portrait = document.createElement("img");
+        portrait.src = character.image;
+        portrait.alt = "";
+        portrait.loading = index < 6 ? "eager" : "lazy";
+        portrait.decoding = "async";
+        const portraitName = document.createElement("span");
+        portraitName.textContent = character.name;
+        portraitButton.append(portrait, portraitName);
+        portraitButton.addEventListener("click", () => {
+          selectCharacter(index);
+          document.getElementById("characters")?.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            block: "start"
+          });
+        });
+        portraitNav.appendChild(portraitButton);
+      });
+    }
+
     prevButton.addEventListener("click", () => selectCharacter(currentIndex - 1));
     nextButton.addEventListener("click", () => selectCharacter(currentIndex + 1));
 
@@ -286,3 +312,16 @@ if (characterList) {
     window.addEventListener("load", updatePosition);
   }
 }
+
+
+/* Rotate the four faction artworks in the mobile introduction once per second. */
+(() => {
+  const slides = Array.from(document.querySelectorAll(".mobile-intro-slide"));
+  if (slides.length < 2) return;
+  let active = 0;
+  window.setInterval(() => {
+    slides[active].classList.remove("is-active");
+    active = (active + 1) % slides.length;
+    slides[active].classList.add("is-active");
+  }, 1000);
+})();
