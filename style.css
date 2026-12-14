@@ -2043,3 +2043,18 @@ body.character-popup-open { overflow: hidden; }
   .mobile-entry-logos img { height:54px; }
   .mobile-entry-content .mobile-faction-prompt { margin-bottom:18px; }
 }
+
+
+/* Additional REVERIE emblem beneath the faction map on mobile. */
+.world-reverie-logo { display:none; }
+@media (max-width: 767px) {
+  .world-reverie-logo {
+    display:block;
+    width:min(42vw, 170px);
+    height:auto;
+    max-height:100px;
+    margin:18px auto 0;
+    object-fit:contain;
+    filter:drop-shadow(0 0 12px rgba(216,200,239,.25));
+  }
+}
