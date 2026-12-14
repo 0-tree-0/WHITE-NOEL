@@ -328,7 +328,7 @@ if (characterList) {
 (() => {
   const gate = document.getElementById("mobile-entry-gate");
   const enter = document.getElementById("mobile-entry-button");
-  if (!gate || !enter || !window.matchMedia("(max-width: 767px)").matches) return;
+  if (!gate || !enter) return;
   document.body.classList.add("mobile-entry-active");
   enter.addEventListener("click", () => {
     gate.hidden = true;
