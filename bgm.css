@@ -209,3 +209,11 @@
 
 /* Remove stale floating autoplay notices from cached page markup. */
 #archive-bgm-hint { display: none !important; }
+
+
+/* Raise the BGM label and snowflake control slightly on mobile. */
+@media (max-width: 767px) {
+  .archive-bgm-launcher-wrap {
+    bottom: max(36px, calc(env(safe-area-inset-bottom) + 22px));
+  }
+}
