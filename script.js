@@ -394,3 +394,20 @@ if (characterList) {
     trigger.focus({ preventScroll:true });
   });
 })();
+
+
+/* Open the DELIGHT hospital introduction from its mobile intro emblem. */
+(() => {
+  const trigger = document.getElementById("mobile-delight-logo");
+  const detail = document.getElementById("mobile-delight-detail");
+  const back = document.getElementById("mobile-delight-back");
+  if (!trigger || !detail || !back) return;
+  trigger.addEventListener("click", () => {
+    detail.hidden = false;
+    back.focus({ preventScroll:true });
+  });
+  back.addEventListener("click", () => {
+    detail.hidden = true;
+    trigger.focus({ preventScroll:true });
+  });
+})();
