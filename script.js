@@ -360,3 +360,20 @@ if (characterList) {
     trigger.focus({ preventScroll:true });
   });
 })();
+
+
+/* Open the REGRET outpost introduction from its mobile intro emblem. */
+(() => {
+  const trigger = document.getElementById("mobile-regret-logo");
+  const detail = document.getElementById("mobile-regret-detail");
+  const back = document.getElementById("mobile-regret-back");
+  if (!trigger || !detail || !back) return;
+  trigger.addEventListener("click", () => {
+    detail.hidden = false;
+    back.focus({ preventScroll:true });
+  });
+  back.addEventListener("click", () => {
+    detail.hidden = true;
+    trigger.focus({ preventScroll:true });
+  });
+})();
