@@ -90,19 +90,7 @@ window.CHARACTERS = [
     image: "./images/BLUE_88.png",
     popupImage: "./images/BLUE_12.png",
     alt: "딜라이트 소속 응급차 구급대원",
-    description: "응급차 구급 대원\n딜라이트소속\n병원 체계 존속·생존",
-    popupProfile: {
-      meta: "HUMAN · RESCUER · 185cm · 44세",
-      role: "한국대학병원 실질적 운영 책임자",
-      facts: [
-        { label: "이력", text: "전직 구급대원 · 현장 구조 전문가 · 응급처치 · 사격 숙련" },
-        { label: "인상", text: "흑발 · 흑안 · 교차형 안면 흉터 · 탄탄한 체격" },
-        { label: "차림", text: "검은 전술 재킷 · 전술 장갑 · 비닐 우비" },
-        { label: "기질", text: "냉철함 · 책임감 · 과보호 성향" },
-        { label: "향", text: "화약 · 가죽 · 우디" }
-      ],
-      quote: "사랑이란 두 고독한 존재가 서로를 지키고, 맞닿으며, 인사하는 것이다."
-    }
+    description: "응급차 구급 대원\n딜라이트소속\n병원 체계 존속·생존"
   },
   
   {
@@ -112,18 +100,7 @@ window.CHARACTERS = [
     image: "./images/SONW_8.png",
     popupImage: "./images/SONW_12.png",
     alt: "???",
-    description: "트리톤 출신 인외\n약속을 지키는것...\n근데 왜....",
-    popupProfile: {
-      meta: "TRITON · NON-HUMAN · 220cm",
-      role: "낙양에서 온 트리톤",
-      facts: [
-        { label: "특성", text: "비인간적인 아름다움 · 극저온·저광량 적응형" },
-        { label: "외형", text: "순백의 외형 · 투명한 적안 · 차가운 체온" },
-        { label: "능력", text: "특수 시각 기관 · 뛰어난 재생력 · 혹한 기후 전이" },
-        { label: "반응", text: "알테하이드 · 오존" }
-      ],
-      quote: "순수함은 때로 타인의 고통에 대한 완벽한 무감각이다."
-    }
+    description: "트리톤 출신 인외\n약속을 지키는것...\n근데 왜...."
   }
 ];
 
