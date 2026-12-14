@@ -2291,3 +2291,33 @@ body.character-popup-open { overflow: hidden; }
     box-shadow:0 0 18px rgba(97,202,139,.19);
   }
 }
+
+
+/* Use CELESTE's original blue palette and image. */
+@media (max-width:767px) {
+  .mobile-faction-detail-celeste {
+    background:
+      linear-gradient(180deg,rgba(8,24,42,.5),rgba(6,14,26,.91)),
+      url("./images/CELESTE.png") center/cover no-repeat;
+  }
+  .mobile-faction-detail-celeste .mobile-faction-detail-card {
+    border-color:rgba(166,218,255,.66);
+    background:linear-gradient(145deg,rgba(17,43,68,.87),rgba(8,17,30,.91));
+    box-shadow:0 0 34px rgba(91,168,226,.22),inset 0 0 24px rgba(160,210,255,.06);
+  }
+  .mobile-faction-detail-celeste .mobile-faction-detail-kicker { color:#b5d9f3; }
+  .mobile-faction-detail-celeste .mobile-faction-back { border-color:rgba(170,218,255,.48); }
+  .mobile-faction-detail-celeste .mobile-faction-detail-cta {
+    border-color:rgba(180,225,255,.82); background:rgba(52,111,157,.32);
+    box-shadow:0 0 18px rgba(98,177,235,.2);
+  }
+
+  /* Keep the return control directly beneath the outpost decision button. */
+  .mobile-faction-detail .mobile-faction-back {
+    position:static;
+    width:max-content;
+    min-height:36px;
+    margin:12px auto 0;
+    padding:7px 14px;
+  }
+}
