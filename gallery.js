@@ -88,7 +88,7 @@ window.CHARACTERS = [
     faction: "DELIGHT",
     factionLogo: "./images/DELIGHT_vaccine-transparent.png",
     image: "./images/BLUE_88.png",
-    popupImage: "./images/BLUE_88.png",
+    popupImage: "./images/BLUE_12.png",
     alt: "딜라이트 소속 응급차 구급대원",
     description: "응급차 구급 대원\n딜라이트소속\n병원 체계 존속·생존",
     popupProfile: {
@@ -110,7 +110,7 @@ window.CHARACTERS = [
     faction: "DELIGHT",
     factionLogo: "./images/DELIGHT_vaccine-transparent.png",
     image: "./images/SONW_8.png",
-    popupImage: "./images/SONW_8.png",
+    popupImage: "./images/SONW_12.png",
     alt: "???",
     description: "트리톤 출신 인외\n약속을 지키는것...\n근데 왜....",
     popupProfile: {
