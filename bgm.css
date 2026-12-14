@@ -10,10 +10,14 @@
   gap: 4px;
 }
 .archive-bgm-caption {
+  padding: 4px 9px;
+  border: 1px solid rgba(169,193,216,.72);
+  border-radius: 999px;
+  background: rgba(8,19,33,.88);
   color: #dcecff;
   font: 500 9px/1.2 "Noto Sans KR", sans-serif;
-  letter-spacing: .09em;
-  text-shadow: 0 0 8px rgba(169,193,216,.62);
+  letter-spacing: .08em;
+  box-shadow: 0 0 10px rgba(169,193,216,.16);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -182,7 +186,7 @@
 .archive-bgm-marker { width:20px; flex:0 0 20px; color:#a9c1d8; text-align:center; font:14px "Noto Sans KR",sans-serif; }
 
 @media (max-width: 767px) {
-  .archive-bgm-caption { font-size:8px; }
+  .archive-bgm-caption { padding:3px 8px; font-size:8px; }
   .archive-bgm-launcher { width:62px; height:62px; }
   .archive-bgm-overlay { padding:0; }
   .archive-bgm-panel {
