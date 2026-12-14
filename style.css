@@ -1866,3 +1866,16 @@ body.character-popup-open { overflow: hidden; }
     display: none !important;
   }
 }
+
+
+/* Subtle WHITE NOËL navy tile behind the mobile portrait icons. */
+@media (max-width: 767px) {
+  .mobile-character-portraits {
+    padding: 10px 8px;
+    border: 1px solid rgba(169, 193, 216, .18);
+    border-radius: 14px;
+    background: rgba(8, 19, 33, .3);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+}
