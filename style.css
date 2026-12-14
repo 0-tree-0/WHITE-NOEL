@@ -1978,7 +1978,7 @@ body.character-popup-open { overflow: hidden; }
   .mobile-entry-gate {
     position:fixed;
     inset:0;
-    z-index:2147483600;
+    z-index:2147483000;
     display:grid;
     place-items:center;
     padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
