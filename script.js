@@ -41,6 +41,13 @@ const characters = Array.isArray(window.CHARACTERS)
 const characterPopup = document.getElementById("character-popup");
 const characterPopupImage = document.getElementById("character-popup-image");
 const characterPopupLogo = document.getElementById("character-popup-logo");
+const characterPopupFactionLink = document.getElementById("character-popup-faction-link");
+const factionDestinationUrls = {
+  REVERIE: "http://zeta-ai.io/ko/plots/d542e3e9-2a74-4781-8c4d-11259bcab2f2/profile?share_id=16hz4xivl",
+  REGRET: "https://zeta-ai.io/ko/plots/48ff9a41-6f82-4ef6-a12f-45e411d111e3/profile?share_id=m2jly7p8",
+  CELESTE: "https://zeta-ai.io/ko/plots/1287e5a5-c739-47d9-97f6-49eae3c662b6/profile?share_id=1ujq85mh",
+  DELIGHT: "https://zeta-ai.io/ko/plots/0f963899-e47d-4656-abf3-bc9750db420d/profile"
+};
 const characterPopupClose = document.getElementById("character-popup-close");
 const characterPopupProfile = document.getElementById("character-popup-profile");
 const characterPopupMeta = document.getElementById("character-popup-meta");
@@ -78,6 +85,17 @@ function openCharacterPopup(character) {
         article.append(label, detail);
         characterPopupFacts.append(article);
       });
+    }
+  }
+  if (characterPopupFactionLink) {
+    const destination = factionDestinationUrls[character.faction];
+    if (destination) {
+      characterPopupFactionLink.href = destination;
+      characterPopupFactionLink.removeAttribute("aria-disabled");
+      characterPopupFactionLink.setAttribute("aria-label", (character.faction || "세력") + " ZETA 플롯 열기");
+    } else {
+      characterPopupFactionLink.removeAttribute("href");
+      characterPopupFactionLink.setAttribute("aria-disabled", "true");
     }
   }
   if (characterPopupLogo) {
@@ -120,6 +138,10 @@ if (characterList) {
     const infoColumn = document.createElement("aside");
     infoColumn.className = "character-info-column";
 
+    const factionDestinationLink = document.createElement("a");
+    factionDestinationLink.className = "faction-destination-link";
+    factionDestinationLink.target = "_blank";
+    factionDestinationLink.rel = "noopener noreferrer";
     const factionLogo = document.createElement("img");
     factionLogo.className = "faction-logo";
     factionLogo.alt = "";
@@ -140,7 +162,8 @@ if (characterList) {
     const detailsPanel = document.createElement("section");
     detailsPanel.className = "character-paper";
     detailsPanel.setAttribute("aria-live", "polite");
-    infoColumn.append(factionTagline, factionArrow, factionLogo, detailsPanel);
+    factionDestinationLink.append(factionTagline, factionArrow, factionLogo);
+    infoColumn.append(factionDestinationLink, detailsPanel);
 
     const carouselColumn = document.createElement("div");
     carouselColumn.className = "character-carousel-column";
@@ -223,6 +246,16 @@ if (characterList) {
 
     function renderDetails(character, index) {
       detailsPanel.innerHTML = "";
+      const destination = factionDestinationUrls[character.faction];
+      factionDestinationLink.hidden = !destination;
+      if (destination) {
+        factionDestinationLink.href = destination;
+        factionDestinationLink.removeAttribute("aria-disabled");
+        factionDestinationLink.setAttribute("aria-label", (character.faction || "세력") + " ZETA 플롯 열기");
+      } else {
+        factionDestinationLink.removeAttribute("href");
+        factionDestinationLink.setAttribute("aria-disabled", "true");
+      }
       factionTagline.hidden = !character.faction;
       factionArrow.hidden = !character.faction;
       factionTagline.dataset.faction = character.faction || "";
