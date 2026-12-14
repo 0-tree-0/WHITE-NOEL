@@ -2360,3 +2360,14 @@ body.character-popup-open { overflow: hidden; }
   }
   .mobile-entry-faction .mobile-entry-logo-button { flex:0 0 auto; }
 }
+
+
+/* Slightly soften and shrink typography inside faction record screens. */
+.mobile-faction-detail-kicker { font-size:8px !important; }
+.mobile-faction-detail-card h2 {
+  font-size:clamp(18px,5.1vw,23px) !important;
+  font-weight:400 !important;
+}
+.mobile-faction-detail-copy { font-size:11px !important; }
+.mobile-faction-detail-cta { font-size:11px !important; }
+.mobile-faction-back { font-size:10px !important; }
