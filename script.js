@@ -323,5 +323,5 @@ if (characterList) {
     slides[active].classList.remove("is-active");
     active = (active + 1) % slides.length;
     slides[active].classList.add("is-active");
-  }, 1000);
+  }, 3000);
 })();
