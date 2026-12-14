@@ -44,7 +44,7 @@ window.CHARACTERS = [
     faction: "REGRET",
     factionLogo: "./images/REGRET_lighter-transparent.png",
     image: "./images/Cha-Do-jin2.png",
-    popupImage: "./images/Cha-Do-jin3.jpg",
+    popupImage: "./images/Cha-Do-jin3.png",
     alt: "리그렛 소속 응급의학과 전문의",
     description: "응급의학과 전문의\n리그렛 소속\n상황·기록"
   },
@@ -53,7 +53,7 @@ window.CHARACTERS = [
     faction: "REGRET",
     factionLogo: "./images/REGRET_lighter-transparent.png",
     image: "./images/Ju-Hyeong-jin2.png",
-    popupImage: "./images/Ju-Hyeong-jin3.jpg",
+    popupImage: "./images/Ju-Hyeong-jin3.png",
     alt: "리그렛 소속 변호사",
     description: "변호사\n리그렛 소속\n건강·의료품 관리"
   },
@@ -63,6 +63,7 @@ window.CHARACTERS = [
     faction: "CELESTE",
     factionLogo: "./images/CELESTE_radio-transparent.png",
     image: "./images/Yoon-Si-woo.png",
+    popupImage: "./images/Yoon-Si-woo2.png",
     alt: "셀레스테 소속 아나운서",
     description: "아나운서\n셀레스테 소속 송출리더\n감염 초기 진행중"
   },
@@ -71,6 +72,7 @@ window.CHARACTERS = [
     faction: "CELESTE",
     factionLogo: "./images/CELESTE_radio-transparent.png",
     image: "./images/Kang-Tae-oh.png",
+    popupImage: "./images/Kang-Tae-oh2.png",
     alt: "셀레스테 소속 통신 엔지니어",
     description: "통신 엔지니어\n셀레스테 소속\n송신탑 유지보수"
   },
@@ -79,6 +81,7 @@ window.CHARACTERS = [
     faction: "CELESTE",
     factionLogo: "./images/CELESTE_radio-transparent.png",
     image: "./images/Seo-I-hyeon.png",
+    popupImage: "./images/Seo-I-hyeon2.png",
     alt: "셀레스테 소속 정찰/기록 담당",
     description: "정찰/기록 담당\n셀레스테 소속\n물자·무전사연 충당"
   },
