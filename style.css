@@ -1633,3 +1633,65 @@ body.character-popup-open { overflow: hidden; }
     white-space: nowrap;
   }
 }
+
+/* DELIGHT popup profile: compact and readable on small screens. */
+.character-popup-profile {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid color-mix(in srgb, var(--popup-accent) 38%, transparent);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(4,12,20,.42));
+  color: #edf2f7;
+}
+.character-popup-profile[hidden] { display: none !important; }
+.character-popup-meta {
+  margin: 0 0 5px;
+  color: var(--popup-accent);
+  font: 500 12px/1.5 "Cormorant Garamond", "Noto Sans KR", serif;
+  letter-spacing: .08em;
+}
+.character-popup-role {
+  margin: 0 0 12px;
+  color: #f3f6fa;
+  font: 500 16px/1.55 "Noto Sans KR", sans-serif;
+}
+.character-popup-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.character-popup-fact {
+  min-width: 0;
+  padding: 10px 11px;
+  border-left: 2px solid color-mix(in srgb, var(--popup-accent) 72%, transparent);
+  background: color-mix(in srgb, var(--popup-wash) 62%, transparent);
+}
+.character-popup-fact h3 {
+  margin: 0 0 4px;
+  color: var(--popup-accent);
+  font: 500 11px/1.4 "Noto Sans KR", sans-serif;
+  letter-spacing: .08em;
+}
+.character-popup-fact p {
+  margin: 0;
+  color: rgba(237,242,247,.88);
+  font: 300 12px/1.7 "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+.character-popup-quote {
+  margin: 12px 0 0;
+  padding: 10px 12px 0;
+  border-top: 1px solid color-mix(in srgb, var(--popup-accent) 25%, transparent);
+  color: color-mix(in srgb, var(--popup-accent) 88%, white);
+  font: italic 14px/1.8 "Cormorant Garamond", "Noto Sans KR", serif;
+  text-align: center;
+  word-break: keep-all;
+}
+@media (max-width: 767px) {
+  .character-popup-profile { padding: 12px; }
+  .character-popup-facts { grid-template-columns: 1fr; gap: 6px; }
+  .character-popup-fact { padding: 8px 10px; }
+  .character-popup-fact p { font-size: 12px; line-height: 1.65; }
+  .character-popup-quote { font-size: 13px; }
+}
+
