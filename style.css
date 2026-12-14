@@ -2339,3 +2339,24 @@ body.character-popup-open { overflow: hidden; }
   }
   .mobile-entry-gate { padding-inline:24px; }
 }
+
+
+/* Small creator credits directly above each faction emblem. */
+@media (max-width:10000px) {
+  .mobile-entry-faction {
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+  }
+  .mobile-entry-author {
+    color:rgba(237,242,247,.86);
+    font:400 9px/1.2 "Noto Sans KR",sans-serif;
+    letter-spacing:.04em;
+    text-align:center;
+    white-space:nowrap;
+    text-shadow:0 1px 8px rgba(4,10,18,.8);
+  }
+  .mobile-entry-faction .mobile-entry-logo-button { flex:0 0 auto; }
+}
