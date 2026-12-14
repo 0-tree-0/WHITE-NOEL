@@ -250,3 +250,18 @@
 @media (max-width:767px) {
   .archive-bgm-launcher { width:58px; height:58px; }
 }
+
+
+/* Keep the floating BGM control away from character popup close buttons. */
+@media (max-width:767px) {
+  .archive-bgm-launcher-wrap {
+    left:max(10px,env(safe-area-inset-left));
+    right:auto;
+    align-items:flex-start;
+  }
+  body.mobile-entry-active .archive-bgm-launcher-wrap {
+    left:max(10px,env(safe-area-inset-left));
+    right:auto;
+    align-items:flex-start;
+  }
+}
