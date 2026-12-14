@@ -1951,3 +1951,20 @@ body.character-popup-open { overflow: hidden; }
   .mobile-intro-factions { margin-bottom:14px; }
   .mobile-intro-factions img { height:50px; }
 }
+
+
+/* Tighten the mobile header and keep it clear of artwork lettering. */
+@media (max-width: 767px) {
+  .site-header {
+    padding-top: calc(4px + env(safe-area-inset-top));
+    padding-bottom: 6px;
+    gap: 5px;
+  }
+  .site-header .wordmark { letter-spacing: .11em; }
+  .site-header nav { gap: 18px; }
+  .site-header nav a { letter-spacing: .08em; }
+  .site-header .header-authors {
+    letter-spacing: .01em;
+  }
+  .site-header .header-authors i { padding-inline: 3px; }
+}
