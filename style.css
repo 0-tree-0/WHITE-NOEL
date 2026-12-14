@@ -1623,3 +1623,13 @@ body.character-popup-open { overflow: hidden; }
   .character-popup-faction img { height: 64px; }
   .character-popup-image { max-height: 65dvh; }
 }
+
+
+/* Keep the mobile world heading on a single line. */
+@media (max-width: 767px) {
+  .world-copy h1 {
+    font-size: clamp(17px, 5.5vw, 21px) !important;
+    letter-spacing: .045em;
+    white-space: nowrap;
+  }
+}
