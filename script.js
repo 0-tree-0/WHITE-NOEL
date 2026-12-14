@@ -322,3 +322,17 @@ if (characterList) {
     slides[active].classList.add("is-active");
   }, 3000);
 })();
+
+
+/* Mobile-only entry screen; desktop keeps its existing opening layout. */
+(() => {
+  const gate = document.getElementById("mobile-entry-gate");
+  const enter = document.getElementById("mobile-entry-button");
+  if (!gate || !enter || !window.matchMedia("(max-width: 767px)").matches) return;
+  document.body.classList.add("mobile-entry-active");
+  enter.addEventListener("click", () => {
+    gate.hidden = true;
+    document.body.classList.remove("mobile-entry-active");
+    window.scrollTo({ top: 0, behavior: "auto" });
+  });
+})();
