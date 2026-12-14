@@ -2205,7 +2205,7 @@ body.character-popup-open { overflow: hidden; }
   .mobile-faction-detail { padding-inline:15px; }
   .mobile-faction-detail-card { padding:22px 16px; }
   .mobile-faction-detail-copy { font-size:12px; }
-  .mobile-faction-detail-copy br { display:none; }
+  
 }
 
 
