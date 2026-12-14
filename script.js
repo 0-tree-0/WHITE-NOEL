@@ -290,10 +290,7 @@ if (characterList) {
         portraitButton.append(portrait, portraitName);
         portraitButton.addEventListener("click", () => {
           selectCharacter(index);
-          document.getElementById("characters")?.scrollIntoView({
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-            block: "start"
-          });
+          openCharacterPopup(character);
         });
         portraitNav.appendChild(portraitButton);
       });
