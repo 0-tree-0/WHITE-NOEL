@@ -2058,3 +2058,28 @@ body.character-popup-open { overflow: hidden; }
     filter:drop-shadow(0 0 12px rgba(216,200,239,.25));
   }
 }
+
+
+/* Place the mobile intro message and logos above a separate portrait tray. */
+@media (max-width: 767px) {
+  .mobile-entry-gate { padding:0; }
+  .mobile-entry-content {
+    height:100%;
+    justify-content:space-between;
+    padding:calc(94px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  }
+  .mobile-entry-top {
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .mobile-entry-content .mobile-faction-prompt { margin-bottom:16px; }
+  .mobile-entry-button { margin-top:18px; }
+  .mobile-entry-content .mobile-character-portraits {
+    width:min(100%, 344px);
+    margin:14px auto 0;
+    flex:0 0 auto;
+  }
+  .character-popup { z-index:2147483500; }
+}
