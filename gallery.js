@@ -32,8 +32,8 @@ window.CHARACTERS = [
     faction: "REVERIE",
     factionLogo: "./images/REVERIE_perfume-transparent.png",
     image: "./images/Nam-Do-ha.jpg",
-    alt: "레버리 소속 구조대원",
-    description: "구조대원\n레버리 소속\n의료 지원·감염 연구"
+    alt: "레버리 소속 소방구급대원",
+    description: "소방구급대원\n레버리 소속\n외부 탐색·응급처치·구조"
   },
   {
     name: "차도진",
