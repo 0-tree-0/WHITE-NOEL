@@ -2207,3 +2207,24 @@ body.character-popup-open { overflow: hidden; }
   .mobile-faction-detail-copy { font-size:12px; }
   .mobile-faction-detail-copy br { display:none; }
 }
+
+
+/* REGRET outpost screen uses the faction's red artwork and accents. */
+@media (max-width:767px) {
+  .mobile-faction-detail-regret {
+    background:
+      linear-gradient(180deg,rgba(39,10,16,.52),rgba(20,7,13,.91)),
+      url("./images/REGRET.png") center/cover no-repeat;
+  }
+  .mobile-faction-detail-regret .mobile-faction-detail-card {
+    border-color:rgba(255,168,174,.62);
+    background:linear-gradient(145deg,rgba(60,19,26,.86),rgba(22,9,15,.9));
+    box-shadow:0 0 34px rgba(223,77,93,.22),inset 0 0 24px rgba(255,160,172,.06);
+  }
+  .mobile-faction-detail-regret .mobile-faction-detail-kicker { color:#efb5bc; }
+  .mobile-faction-detail-regret .mobile-faction-back { border-color:rgba(255,180,186,.48); }
+  .mobile-faction-detail-regret .mobile-faction-detail-cta {
+    border-color:rgba(255,185,192,.82); background:rgba(150,47,59,.32);
+    box-shadow:0 0 18px rgba(226,92,106,.2);
+  }
+}
