@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=mobile-bgm-right-63">
-  <link rel="stylesheet" href="./bgm.css?v=mobile-bgm-right-63">
+  <link rel="stylesheet" href="./style.css?v=reverie-detail-64">
+  <link rel="stylesheet" href="./bgm.css?v=reverie-detail-64">
 </head>
 
 <body>
@@ -33,8 +33,8 @@
         <p>멈추지 않는 눈에 고립된 당신,<br>멀리 당신을 도와줄 수도 있는 세력이 보인다.</p>
         <p>어떤것을 선택할 것인가?</p>
       </div>
-      <div class="mobile-entry-logos" role="img" aria-label="네 세력 로고">
-        <img src="./images/REVERIE_perfume-transparent.png" alt="" aria-hidden="true">
+      <div class="mobile-entry-logos" aria-label="네 세력 로고">
+        <button class="mobile-entry-logo-button" id="mobile-reverie-logo" type="button" aria-label="REVERIE 거점 정보 보기"><img src="./images/REVERIE_perfume-transparent.png" alt="" aria-hidden="true"></button>
         <img src="./images/REGRET_lighter-transparent.png" alt="" aria-hidden="true">
         <img src="./images/CELESTE_radio-transparent.png" alt="" aria-hidden="true">
         <img src="./images/DELIGHT_vaccine-transparent.png" alt="" aria-hidden="true">
@@ -46,6 +46,16 @@
         <div class="mobile-character-portraits" id="mobile-character-portraits" aria-label="캐릭터 바로가기"></div>
       </div>
     </div>
+    <section class="mobile-faction-detail mobile-faction-detail-reverie" id="mobile-reverie-detail" aria-labelledby="mobile-reverie-heading" hidden>
+      <button class="mobile-faction-back" id="mobile-reverie-back" type="button" aria-label="인트로로 돌아가기">← <span>돌아가기</span></button>
+      <div class="mobile-faction-detail-card">
+        <img class="mobile-faction-detail-logo" src="./images/REVERIE_perfume-transparent.png" alt="REVERIE 로고">
+        <p class="mobile-faction-detail-kicker">REVERIE · 거점 기록</p>
+        <h2 id="mobile-reverie-heading">향기를 따라 이동하니,<br>커다란 백화점이 보인다.</h2>
+        <p class="mobile-faction-detail-copy">불이 꺼져있지만 공간이 넓고 사람도 제법 되어보인다.<br>이 곳에는 ‘경찰’, ‘의사’, ‘백화점직원’, ‘소방구급대원’이<br>주축이 되어 질서가 잡힌 공간인 것 같다.</p>
+        <a class="mobile-faction-detail-cta" href="https://zeta-ai.io/ko/creators/48083bf0-8e79-4d9b-a809-cc9cf80f292c/profile">여기를 거점으로 삼으시겠습니까? <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </section>
 
   <!-- HEADER -->
@@ -196,11 +206,11 @@
   </div>
 
   <!-- CHARACTER DATA -->
-  <script src="./gallery.js?v=mobile-bgm-right-63"></script>
+  <script src="./gallery.js?v=reverie-detail-64"></script>
 
   <!-- CHARACTER DISPLAY + BGM PLAYER -->
-  <script src="./script.js?v=mobile-bgm-right-63"></script>
-  <script src="./bgm.js?v=mobile-bgm-right-63"></script>
+  <script src="./script.js?v=reverie-detail-64"></script>
+  <script src="./bgm.js?v=reverie-detail-64"></script>
 
 </body>
 </html>
