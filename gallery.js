@@ -6,7 +6,7 @@ window.CHARACTERS = [
     faction: "REVERIE",
     factionLogo: "./images/REVERIE_perfume-transparent.png",
     image: "./images/Kwon-Lee-heon.jpg",
-    popupImage: "./images/Kwon-Lee-heon2.png",
+    popupImage: "./images/Kwon-Lee-heon3.png",
     alt: "레버리 소속 경찰",
     description: "경찰\n레버리의 수장\n세력 운영·질서 유지"
   },
@@ -16,7 +16,7 @@ window.CHARACTERS = [
     faction: "REVERIE",
     factionLogo: "./images/REVERIE_perfume-transparent.png",
     image: "./images/Lee-Ro-woon.jpg",
-    popupImage: "./images/Lee-Ro-woon2.png",
+    popupImage: "./images/Lee-Ro-woon3.png",
     alt: "레버리 소속 의사",
     description: "의사\n레버리 소속\n의료 지원·감염 연구"
   },
@@ -25,7 +25,7 @@ window.CHARACTERS = [
     faction: "REVERIE",
     factionLogo: "./images/REVERIE_perfume-transparent.png",
     image: "./images/Han-Yu-dam.jpg",
-    popupImage: "./images/Han-Yu-dam2.png",
+    popupImage: "./images/Han-Yu-dam3.png",
     alt: "레버리 소속 백화점 직원",
     description: "백화점 직원\n레버리 소속\n물자·공동체 생활 관리"
   },
@@ -35,7 +35,7 @@ window.CHARACTERS = [
     faction: "REVERIE",
     factionLogo: "./images/REVERIE_perfume-transparent.png",
     image: "./images/Nam-Do-ha.jpg",
-    popupImage: "./images/Nam-Do-ha2.jpg",
+    popupImage: "./images/Nam-Do-ha3.png",
     alt: "레버리 소속 소방구급대원",
     description: "소방구급대원\n레버리 소속\n외부 탐색·응급처치·구조"
   },
