@@ -1695,3 +1695,164 @@ body.character-popup-open { overflow: hidden; }
   .character-popup-quote { font-size: 13px; }
 }
 
+
+
+/* Mobile-only opening screen inspired by the new WHITE NOËL direction. */
+.mobile-intro { display:none; }
+@media (max-width: 767px) {
+  .site-header {
+    position:absolute;
+    z-index:8;
+    top:0;
+    left:0;
+    width:100%;
+    min-height:0;
+    padding:calc(12px + env(safe-area-inset-top)) 16px 9px;
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto;
+    gap:8px;
+    border:0;
+    background:linear-gradient(180deg,rgba(8,19,33,.4),rgba(8,19,33,0));
+  }
+  .site-header .wordmark { font-size:22px; }
+  .site-header nav { gap:22px; }
+  .site-header nav a { font-size:11px; letter-spacing:.15em; }
+  .header-authors { margin-top:-2px; font-size:9px; }
+  .header-authors i { font-size:11px; }
+
+  .mobile-intro {
+    position:relative;
+    isolation:isolate;
+    display:grid;
+    min-height:100svh;
+    min-height:100dvh;
+    overflow:hidden;
+    place-items:center;
+    padding:calc(130px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom));
+    background:#081321;
+  }
+  .mobile-intro-slides,
+  .mobile-intro-slide {
+    position:absolute;
+    inset:0;
+  }
+  .mobile-intro-slides { z-index:-1; overflow:hidden; }
+  .mobile-intro-slide {
+    background-color:#081321;
+    background-image:var(--intro-image);
+    background-position:center;
+    background-size:cover;
+    opacity:0;
+    transform:scale(1.025);
+    transition:opacity .42s ease, transform 1.1s ease;
+  }
+  .mobile-intro-slide.is-active { opacity:1; transform:scale(1); }
+  .mobile-intro-content {
+    width:min(100%,440px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    text-shadow:0 2px 18px rgba(4,10,18,.7);
+  }
+  .mobile-intro-kicker {
+    margin:0 0 8px;
+    color:#d1deeb;
+    font:400 9px/1.5 "Cormorant Garamond",serif;
+    letter-spacing:.16em;
+  }
+  .mobile-intro-content h1 {
+    margin:0;
+    color:#edf2f7;
+    font:500 clamp(40px,13vw,58px)/1 "Cormorant Garamond",serif;
+    letter-spacing:.08em;
+    white-space:nowrap;
+  }
+  .mobile-intro-content h1 span { color:#c9d9e9; }
+  .mobile-intro-quote {
+    margin:13px 0 0;
+    color:#edf2f7;
+    font:italic 14px/1.75 "Cormorant Garamond","Noto Sans KR",serif;
+    letter-spacing:.035em;
+  }
+  .mobile-intro-enter {
+    min-width:150px;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:13px;
+    margin-top:19px;
+    padding:10px 20px;
+    border:1px solid rgba(205,222,241,.8);
+    border-radius:28px;
+    background:rgba(8,19,33,.45);
+    color:#edf2f7;
+    text-decoration:none;
+    font-size:12px;
+    text-shadow:none;
+    backdrop-filter:blur(5px);
+  }
+  .mobile-intro-enter span { font-size:18px; line-height:1; }
+  .mobile-character-portraits {
+    width:min(100%,340px);
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    justify-items:center;
+    gap:10px 6px;
+    margin-top:22px;
+  }
+  .mobile-character-portrait {
+    width:100%;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    padding:0;
+    border:0;
+    background:transparent;
+    color:#edf2f7;
+    cursor:pointer;
+    text-shadow:0 1px 7px rgba(0,0,0,.9);
+  }
+  .mobile-character-portrait img {
+    display:block;
+    width:clamp(35px,11vw,44px);
+    aspect-ratio:1;
+    border:2px solid #edf2f7;
+    border-radius:50%;
+    background:#edf2f7;
+    object-fit:cover;
+    object-position:center 24%;
+    box-shadow:0 2px 12px rgba(4,10,18,.42);
+  }
+  .mobile-character-portrait span {
+    max-width:100%;
+    overflow:hidden;
+    color:#edf2f7;
+    font:400 8px/1.2 "Noto Sans KR",sans-serif;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+  }
+  .mobile-intro-count {
+    position:absolute;
+    right:18px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    color:rgba(237,242,247,.72);
+    font:400 8px "Cormorant Garamond",serif;
+    letter-spacing:.13em;
+    text-shadow:0 1px 8px rgba(0,0,0,.8);
+  }
+  .scroll-hero { display:none !important; }
+}
+@media (max-width: 360px) {
+  .site-header { padding-left:12px; padding-right:12px; }
+  .site-header nav { gap:16px; }
+  .mobile-intro { padding-left:13px; padding-right:13px; }
+  .mobile-intro-kicker { letter-spacing:.11em; }
+  .mobile-character-portraits { gap:8px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-intro-slide { transition:none; }
+}
