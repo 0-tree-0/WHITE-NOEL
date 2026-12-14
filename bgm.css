@@ -244,3 +244,9 @@
     align-items:flex-end;
   }
 }
+
+
+/* Slightly reduce the floating BGM snowflake button on mobile. */
+@media (max-width:767px) {
+  .archive-bgm-launcher { width:58px; height:58px; }
+}
