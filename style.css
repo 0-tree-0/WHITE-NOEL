@@ -1968,3 +1968,78 @@ body.character-popup-open { overflow: hidden; }
   }
   .site-header .header-authors i { padding-inline: 3px; }
 }
+
+
+/* Separate mobile-only navy intro gate before the homepage. */
+.mobile-entry-gate { display:none; }
+.mobile-entry-gate[hidden] { display:none !important; }
+@media (max-width: 767px) {
+  body.mobile-entry-active { overflow:hidden; }
+  .mobile-entry-gate {
+    position:fixed;
+    inset:0;
+    z-index:2147483600;
+    display:grid;
+    place-items:center;
+    padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+    background:#081321;
+    color:#edf2f7;
+  }
+  .mobile-entry-content {
+    width:min(100%, 420px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .mobile-entry-content .mobile-faction-prompt { margin:0 auto 24px; }
+  .mobile-entry-content .mobile-faction-prompt p {
+    color:#edf2f7;
+    font-size:14px;
+    line-height:1.9;
+    letter-spacing:.01em;
+  }
+  .mobile-entry-content .mobile-faction-prompt p + p {
+    margin-top:10px;
+    color:#c6d6e5;
+    font:italic 15px/1.7 "Cormorant Garamond","Noto Sans KR",serif;
+  }
+  .mobile-entry-logos {
+    width:min(100%, 340px);
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:center;
+    justify-items:center;
+    gap:clamp(8px,3vw,16px);
+  }
+  .mobile-entry-logos img {
+    display:block;
+    width:100%;
+    max-width:62px;
+    height:62px;
+    object-fit:contain;
+  }
+  .mobile-entry-button {
+    min-width:128px;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-top:30px;
+    padding:10px 20px;
+    border:1px solid rgba(169,193,216,.72);
+    border-radius:999px;
+    background:rgba(20,40,61,.3);
+    color:#edf2f7;
+    font:400 13px "Noto Sans KR",sans-serif;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-entry-button span { font-size:17px; }
+}
+@media (max-width: 360px) {
+  .mobile-entry-content .mobile-faction-prompt p { font-size:13px; }
+  .mobile-entry-logos img { height:54px; }
+  .mobile-entry-content .mobile-faction-prompt { margin-bottom:18px; }
+}
