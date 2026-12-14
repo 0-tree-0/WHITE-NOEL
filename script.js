@@ -42,6 +42,11 @@ const characterPopup = document.getElementById("character-popup");
 const characterPopupImage = document.getElementById("character-popup-image");
 const characterPopupLogo = document.getElementById("character-popup-logo");
 const characterPopupClose = document.getElementById("character-popup-close");
+const characterPopupProfile = document.getElementById("character-popup-profile");
+const characterPopupMeta = document.getElementById("character-popup-meta");
+const characterPopupRole = document.getElementById("character-popup-role");
+const characterPopupFacts = document.getElementById("character-popup-facts");
+const characterPopupQuote = document.getElementById("character-popup-quote");
 
 function openCharacterPopup(character) {
   if (!characterPopup || !characterPopupImage) return;
@@ -55,6 +60,26 @@ function openCharacterPopup(character) {
   characterPopup.style.setProperty("--popup-accent", factionColors[character.faction] || "#d8e2ee");
   characterPopupImage.src = character.popupImage || character.image;
   characterPopupImage.alt = character.name + " 캐릭터 이미지";
+  const profile = character.popupProfile;
+  if (characterPopupProfile) {
+    characterPopupProfile.hidden = !profile;
+    if (profile) {
+      characterPopupMeta.textContent = profile.meta || "";
+      characterPopupRole.textContent = profile.role || "";
+      characterPopupQuote.textContent = profile.quote || "";
+      characterPopupFacts.replaceChildren();
+      (profile.facts || []).forEach((fact) => {
+        const article = document.createElement("article");
+        article.className = "character-popup-fact";
+        const label = document.createElement("h3");
+        label.textContent = fact.label || "";
+        const detail = document.createElement("p");
+        detail.textContent = fact.text || "";
+        article.append(label, detail);
+        characterPopupFacts.append(article);
+      });
+    }
+  }
   if (characterPopupLogo) {
     characterPopupLogo.src = character.factionLogo || "";
     characterPopupLogo.alt = (character.faction || "세력") + " 소속 로고";
