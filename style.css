@@ -1856,3 +1856,13 @@ body.character-popup-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mobile-intro-slide { transition:none; }
 }
+
+
+/* Keep the mobile opening artwork clear of centered headline text. */
+@media (max-width: 767px) {
+  .mobile-intro-kicker,
+  .mobile-intro-content h1,
+  .mobile-intro-quote {
+    display: none !important;
+  }
+}
