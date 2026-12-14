@@ -336,3 +336,10 @@ if (characterList) {
     window.scrollTo({ top: 0, behavior: "auto" });
   });
 })();
+
+
+/* Keep the entry archive count in sync with the character data. */
+(() => {
+  const count = document.getElementById("mobile-entry-record-count");
+  if (count) count.textContent = String(characters.length).padStart(2, "0") + " RECORDS";
+})();
