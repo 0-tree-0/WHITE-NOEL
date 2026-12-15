@@ -367,7 +367,7 @@ if (characterList) {
   if (!gate || !enter || !portraitNav || !carouselHost || !carousel) return;
 
   const carouselHome = carousel.parentElement;
-  const initialLabel = "입장하기 <span aria-hidden=\"true\">↓</span>";
+  const initialLabel = "캐릭터 크게보기 <span aria-hidden=\"true\">↓</span>";
   let entered = false;
   document.body.classList.add("mobile-entry-active");
 
