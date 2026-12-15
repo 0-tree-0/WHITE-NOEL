@@ -2493,3 +2493,22 @@ body.character-popup-open { overflow: hidden; }
     text-shadow:0 1px 7px rgba(4,10,18,.8);
   }
 }
+
+
+/* Compact entry action and softly animate faction prompts. */
+.mobile-entry-content .mobile-entry-button {
+  min-width: 98px;
+  min-height: 36px;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 7px 13px;
+  font-size: 11px;
+}
+.mobile-entry-content .mobile-entry-button span { font-size: 14px; }
+.mobile-entry-click {
+  animation: faction-click-glint 2s ease-in-out infinite;
+}
+@keyframes faction-click-glint {
+  0%, 68%, 100% { color: rgba(237,242,247,.78); text-shadow: 0 1px 7px rgba(4,10,18,.8); }
+  82% { color: #ffe39a; text-shadow: 0 0 4px rgba(255,221,128,.9), 0 0 12px rgba(255,194,80,.7); }
+}
