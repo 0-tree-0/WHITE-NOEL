@@ -231,10 +231,22 @@ if (characterList) {
       });
     });
 
+    const firstPreview = track.firstElementChild?.cloneNode(true);
+    const lastPreview = track.lastElementChild?.cloneNode(true);
+    if (firstPreview && lastPreview) {
+      firstPreview.classList.remove("is-active");
+      lastPreview.classList.remove("is-active");
+      firstPreview.setAttribute("aria-hidden", "true");
+      lastPreview.setAttribute("aria-hidden", "true");
+      firstPreview.inert = true;
+      lastPreview.inert = true;
+      track.prepend(lastPreview);
+      track.append(firstPreview);
+    }
     const cards = Array.from(track.children);
 
     function updatePosition() {
-      const activeCard = cards[currentIndex];
+      const activeCard = cards[currentIndex + 1];
       if (!activeCard) return;
 
       const offset =
@@ -293,7 +305,7 @@ if (characterList) {
       currentIndex = (index + characters.length) % characters.length;
 
       cards.forEach((card, i) => {
-        const active = i === currentIndex;
+        const active = i === currentIndex + 1;
         card.classList.toggle("is-active", active);
         const button = card.querySelector(".character-visual");
         button.setAttribute("aria-pressed", String(active));
@@ -301,6 +313,7 @@ if (characterList) {
 
       const character = characters[currentIndex];
       currentName.textContent = character.faction || character.name;
+      currentName.dataset.faction = character.faction || "";
       renderDetails(character, currentIndex);
 
       requestAnimationFrame(updatePosition);
