@@ -2728,3 +2728,27 @@ body.character-popup-open { overflow: hidden; }
     line-height:1.35;
   }
 }
+
+
+/* Align the right-side title block with the BGM control at upper left. */
+@media (max-width:10000px) {
+  .mobile-entry-content {
+    padding-top:max(68px,calc(env(safe-area-inset-top) + 12px));
+  }
+  .mobile-entry-content .mobile-entry-brand {
+    width:100%;
+    margin:0 0 5px;
+    text-align:right !important;
+  }
+  .mobile-entry-content .mobile-entry-brand h1,
+  .mobile-entry-content .mobile-entry-location {
+    text-align:right !important;
+  }
+  .mobile-entry-content .mobile-entry-brand h1 {
+    font-size:clamp(23px,7vw,30px) !important;
+  }
+  .mobile-entry-content .mobile-entry-location {
+    margin-top:3px;
+    font-size:7px !important;
+  }
+}
