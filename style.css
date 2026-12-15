@@ -2551,3 +2551,35 @@ body.character-popup-open { overflow: hidden; }
 @keyframes faction-regret-glint { 0%,68%,100% {text-shadow:none;} 82% {color:#ffb3b9;text-shadow:0 0 5px #ff626f,0 0 13px #ff334c;} }
 @keyframes faction-celeste-glint { 0%,68%,100% {text-shadow:none;} 82% {color:#b2e5ff;text-shadow:0 0 5px #42b8ff,0 0 13px #168dff;} }
 @keyframes faction-delight-glint { 0%,68%,100% {text-shadow:none;} 82% {color:#b8ffc8;text-shadow:0 0 5px #59ff83,0 0 13px #18db55;} }
+
+
+/* Place the title block at the upper right and emphasize the intro copy. */
+.mobile-entry-content .mobile-entry-top { align-items: stretch; }
+.mobile-entry-content .mobile-entry-brand {
+  width: 100%;
+  margin: 0 0 15px;
+  text-align: right;
+}
+.mobile-entry-content .mobile-entry-brand h1,
+.mobile-entry-content .mobile-entry-location,
+.mobile-entry-content .mobile-entry-day { text-align: right; }
+.mobile-entry-content .mobile-entry-location {
+  color: #fff;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  margin-top: 6px;
+  text-shadow: 0 1px 10px rgba(3,10,20,.95);
+}
+.mobile-entry-content .mobile-entry-day { margin-top: 4px; }
+.mobile-entry-content .mobile-faction-prompt {
+  position: relative;
+  top: -6px;
+}
+.mobile-entry-content .mobile-faction-prompt p:first-child {
+  color: #fff;
+}
+.mobile-entry-content .mobile-faction-prompt p + p {
+  margin-top: 18px;
+}
