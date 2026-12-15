@@ -1,5 +1,6 @@
 (() => {
   const launcher = document.getElementById("archive-bgm-launcher");
+  const caption = document.getElementById("archive-bgm-caption");
   const overlay = document.getElementById("archive-bgm-overlay");
   const closeButton = document.getElementById("archive-bgm-close");
   const audio = document.getElementById("archive-bgm-audio");
@@ -39,7 +40,16 @@
       : "--:--";
   }
 
+  function paintSwitchState(playing) {
+    launcher.classList.toggle("is-on", playing);
+    launcher.classList.toggle("is-off", !playing);
+    launcher.setAttribute("aria-pressed", String(playing));
+    launcher.setAttribute("aria-label", playing ? "BGM 끄기" : "BGM 켜기");
+    if (caption) caption.textContent = playing ? "BGM ON" : "BGM OFF";
+  }
+
   function paintPlaybackState(playing) {
+    paintSwitchState(playing);
     const icon = playButton.querySelector(".archive-bgm-play-icon");
     const label = playButton.querySelector(".archive-bgm-play-label");
     if (icon) icon.textContent = playing ? "Ⅱ" : "▶";
@@ -143,6 +153,10 @@
   }
 
   launcher.addEventListener("click", () => {
+    if (audio.paused) playCurrentTrack();
+    else audio.pause();
+  });
+  if (caption) caption.addEventListener("click", () => {
     openPlayer();
     if (autoplayBlocked) playCurrentTrack();
   });
@@ -202,6 +216,7 @@
   });
 
   title.textContent = tracks[0].title;
+  paintSwitchState(false);
   renderTracks();
   playCurrentTrack();
 })();
