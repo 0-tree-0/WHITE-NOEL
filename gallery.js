@@ -83,7 +83,7 @@ window.CHARACTERS = [
     image: "./images/Seo-I-hyeon.png",
     popupImage: "./images/Seo-I-hyeon2.png",
     alt: "셀레스테 소속 우체부",
-    description: "우체부\n셀레스테 소속\사연배달·전달·정찰"
+    description: "우체부\n셀레스테 소속\n사연배달·전달·정찰"
   },
    
   {
