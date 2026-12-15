@@ -354,17 +354,12 @@
   padding:3px 9px;
   line-height:1.2;
 }
-@media (max-width:700px) {
-  .archive-bgm-launcher-wrap {
-    top:max(68px,calc(env(safe-area-inset-top) + 12px));
-    right:auto;
-    bottom:auto;
-    left:max(16px,env(safe-area-inset-left));
-  }
-  .archive-bgm-launcher {
-    width:44px;
-    height:44px;
-  }
-  .archive-bgm-snowflake { font-size:24px; }
-  .archive-bgm-caption { font-size:8px; }
+.archive-bgm-launcher-wrap {
+  top:max(68px,calc(env(safe-area-inset-top) + 12px));
+  right:auto;
+  bottom:auto;
+  left:max(calc(16px + env(safe-area-inset-left)),calc((100vw - min(100vw,520px))/2 + 16px));
 }
+.archive-bgm-launcher { width:44px; height:44px; }
+.archive-bgm-snowflake { font-size:24px; }
+.archive-bgm-caption { font-size:8px; }
