@@ -2825,3 +2825,25 @@ body.character-popup-open { overflow: hidden; }
     transform:translateY(8px);
   }
 }
+
+/* Pull the character archive directly beneath the entry button and clarify the prompt. */
+@media (max-width:10000px) {
+  .mobile-entry-gate:not(.is-entered) .mobile-entry-content {
+    justify-content:flex-start;
+  }
+  .mobile-entry-gate:not(.is-entered) .mobile-entry-archive {
+    flex:0 0 auto;
+    margin:12px auto 0;
+  }
+  .mobile-entry-content .mobile-faction-prompt p:first-child {
+    font-size:13px;
+  }
+  .mobile-entry-content .mobile-faction-prompt .mobile-entry-day {
+    font-size:16px;
+  }
+  .mobile-entry-content .mobile-faction-prompt p+p {
+    margin:20px auto;
+    padding:0;
+    transform:none;
+  }
+}
