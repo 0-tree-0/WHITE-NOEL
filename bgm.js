@@ -153,8 +153,8 @@
   }
 
   launcher.addEventListener("click", () => {
-    if (audio.paused) playCurrentTrack();
-    else audio.pause();
+    openPlayer();
+    if (autoplayBlocked) playCurrentTrack();
   });
   if (caption) caption.addEventListener("click", () => {
     openPlayer();
