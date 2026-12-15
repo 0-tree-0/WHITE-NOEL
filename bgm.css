@@ -272,3 +272,45 @@
   .archive-bgm-launcher-wrap { left:calc(50% - 250px); right:auto; }
   body.mobile-entry-active .archive-bgm-launcher-wrap { left:calc(50% - 250px); right:auto; }
 }
+
+
+/* Accessible round BGM switch; playlist remains on its caption. */
+.archive-bgm-caption {
+  appearance: none;
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: "Noto Sans KR", sans-serif;
+}
+.archive-bgm-caption:hover { border-color: #edf2f7; }
+.archive-bgm-launcher {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.archive-bgm-launcher img { display:none; }
+.archive-bgm-launcher.is-on {
+  border-color: rgba(237,242,247,.96);
+  background: #14283d;
+  box-shadow: 0 0 16px rgba(220,236,255,.62), inset 0 0 9px rgba(220,236,255,.18);
+}
+.archive-bgm-launcher.is-off {
+  border-color: rgba(154,166,180,.72);
+  background: #6f7b88;
+  box-shadow: 0 0 8px rgba(120,132,147,.22);
+}
+.archive-bgm-snowflake {
+  color: #9aa6b4;
+  font: 28px/1 "Noto Sans KR", sans-serif;
+  transition: color .2s ease, text-shadow .2s ease;
+}
+.archive-bgm-launcher.is-on .archive-bgm-snowflake {
+  color: #fff;
+  text-shadow: 0 0 9px rgba(255,255,255,.95);
+}
+.archive-bgm-launcher.is-off .archive-bgm-snowflake { color: #d4d9df; }
+.archive-bgm-launcher:hover { transform: translateY(-1px); }
+@media (max-width: 600px) {
+  .archive-bgm-launcher { width: 42px; height: 42px; }
+  .archive-bgm-snowflake { font-size: 25px; }
+}
