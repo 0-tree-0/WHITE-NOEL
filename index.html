@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=intro-carousel-click-81">
-  <link rel="stylesheet" href="./bgm.css?v=intro-carousel-click-81">
+  <link rel="stylesheet" href="./style.css?v=archive-switch-82">
+  <link rel="stylesheet" href="./bgm.css?v=archive-switch-82">
 </head>
 
 <body>
@@ -42,7 +42,7 @@
       <button class="mobile-entry-button" id="mobile-entry-button" type="button">캐릭터 크게보기 <span aria-hidden="true">↓</span></button>
       </div>
       <div class="mobile-entry-archive">
-        <div class="mobile-entry-archive-heading"><span>✧ SURVIVOR ARCHIVE ✧</span><span id="mobile-entry-record-count">11 RECORDS</span></div>
+        <div class="mobile-entry-archive-heading"><span>캐릭터의 얼굴을 눌러주세요</span><span id="mobile-entry-record-count">11 인물기록</span></div>
         <div class="mobile-character-portraits" id="mobile-character-portraits" aria-label="캐릭터 바로가기"></div>
         <div class="mobile-entry-carousel-host" id="mobile-entry-carousel-host" aria-label="캐릭터 미니 캐러셀" hidden></div>
       </div>
@@ -189,9 +189,9 @@
   </footer>
 
 <div class="archive-bgm-launcher-wrap">
-  <span class="archive-bgm-caption" aria-hidden="true">BGM(ON)</span>
-  <button class="archive-bgm-launcher" id="archive-bgm-launcher" type="button" aria-label="BGM 플레이어 열기" aria-controls="archive-bgm-overlay">
-    <img src="./images/bgm-crystal-button.jpg" alt="">
+  <button class="archive-bgm-caption" id="archive-bgm-caption" type="button" aria-label="BGM 플레이리스트 열기" aria-controls="archive-bgm-overlay">BGM OFF</button>
+  <button class="archive-bgm-launcher is-off" id="archive-bgm-launcher" type="button" aria-label="BGM 켜기" aria-pressed="false" aria-controls="archive-bgm-audio">
+    <span class="archive-bgm-snowflake" aria-hidden="true">❄</span>
   </button>
 </div>
 <div class="archive-bgm-overlay" id="archive-bgm-overlay" hidden>
@@ -243,11 +243,11 @@
   </div>
 
   <!-- CHARACTER DATA -->
-  <script src="./gallery.js?v=intro-carousel-click-81"></script>
+  <script src="./gallery.js?v=archive-switch-82"></script>
 
   <!-- CHARACTER DISPLAY + BGM PLAYER -->
-  <script src="./script.js?v=intro-carousel-click-81"></script>
-  <script src="./bgm.js?v=intro-carousel-click-81"></script>
+  <script src="./script.js?v=archive-switch-82"></script>
+  <script src="./bgm.js?v=archive-switch-82"></script>
 
 </body>
 </html>
