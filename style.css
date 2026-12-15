@@ -2857,3 +2857,106 @@ body.character-popup-open { overflow: hidden; }
   color:#edf2f7 !important;
   box-shadow:0 0 12px rgba(145,168,191,.22), inset 0 0 8px rgba(169,193,216,.08);
 }
+
+/* Mobile archive portraits: faction grouping in 4 / 3 / 4 rows, with larger icons. */
+@media (max-width:10000px) {
+  .mobile-entry-content .mobile-character-portraits {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px 6px;
+    padding:12px 8px 10px;
+  }
+  .mobile-entry-content .mobile-character-portrait:nth-child(8) {
+    grid-column-start:1;
+  }
+  .mobile-entry-content .mobile-character-portrait img {
+    width:clamp(44px,12vw,58px);
+    max-width:100%;
+    border-width:2px;
+  }
+  .mobile-entry-content .mobile-character-portrait span {
+    font-size:9px;
+  }
+  .mobile-entry-content .mobile-faction-prompt {
+    margin-bottom:-6px;
+  }
+  .mobile-entry-content .mobile-faction-prompt .mobile-entry-day {
+    position:relative;
+    top:-18px;
+    margin-bottom:18px;
+    font-size:18px;
+  }
+}
+@media (max-width:360px) {
+  .mobile-entry-content .mobile-character-portrait img {
+    width:clamp(42px,12vw,52px);
+  }
+}
+
+/* BGM: tall, clear-background card with every track visible without scrolling. */
+.archive-bgm-overlay {
+  padding:10px;
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.archive-bgm-panel {
+  width:min(72vw,380px);
+  height:min(78dvh,700px);
+  max-height:calc(100dvh - 20px);
+  overflow:hidden;
+  padding:16px 14px;
+  border:1px solid rgba(169,193,216,.72);
+  border-radius:22px;
+}
+.archive-bgm-ornament { margin:-6px auto 0; font-size:17px; }
+.archive-bgm-heading { margin:5px 0 6px; font-size:11px; }
+.archive-bgm-title { margin:0 0 6px; font-size:19px; }
+.archive-bgm-seek div { font-size:11px; }
+.archive-bgm-controls { gap:3px; margin:6px 0 4px; }
+.archive-bgm-controls button {
+  width:27px;
+  height:29px;
+  flex-basis:27px;
+  font-size:15px;
+}
+.archive-bgm-controls .archive-bgm-play {
+  width:46px;
+  height:46px;
+  flex-basis:46px;
+}
+.archive-bgm-play-icon { font-size:18px; }
+.archive-bgm-play-label { font-size:7px; }
+.archive-bgm-status { min-height:10px; margin:0 0 4px; font-size:8px; }
+.archive-bgm-divider { margin:0 0 2px; }
+.archive-bgm-divider i { font-size:16px; }
+.archive-bgm-list {
+  max-height:none;
+  overflow:visible;
+}
+.archive-bgm-track {
+  min-height:26px;
+  gap:8px;
+  padding:2px 5px;
+  font-size:13px;
+}
+.archive-bgm-marker { width:16px; flex-basis:16px; font-size:12px; }
+@media (min-width:768px) {
+  .archive-bgm-overlay { padding:20px; }
+  .archive-bgm-panel {
+    width:min(440px,42vw);
+    height:min(700px,78dvh);
+    max-height:calc(100dvh - 40px);
+    padding:22px 18px;
+  }
+}
+@media (max-height:620px) {
+  .archive-bgm-panel {
+    height:calc(100dvh - 20px);
+    max-height:calc(100dvh - 20px);
+    padding:10px 12px;
+  }
+  .archive-bgm-track { min-height:23px; padding:1px 4px; font-size:12px; }
+  .archive-bgm-controls { margin:3px 0; }
+  .archive-bgm-controls .archive-bgm-play { width:40px; height:40px; flex-basis:40px; }
+  .archive-bgm-controls button { height:25px; }
+}
