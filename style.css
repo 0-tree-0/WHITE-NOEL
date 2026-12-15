@@ -2806,3 +2806,22 @@ body.character-popup-open { overflow: hidden; }
   .mobile-entry-gate:not(.is-entered) .mobile-entry-archive { margin-top:8px; }
   .mobile-entry-gate:not(.is-entered) .mobile-character-portraits { padding:7px 5px 6px; }
 }
+
+/* Final mobile intro alignment: keep existing faction logo sizing untouched. */
+@media (max-width:10000px) {
+  .mobile-entry-content .mobile-entry-brand {
+    width:100%;
+    text-align:right !important;
+    transform:translateY(-32px);
+  }
+  .mobile-entry-content .mobile-entry-brand h1,
+  .mobile-entry-content .mobile-entry-location {
+    text-align:right !important;
+  }
+  .mobile-entry-content .mobile-faction-prompt {
+    top:10px;
+  }
+  .mobile-entry-content .mobile-faction-prompt p+p {
+    transform:translateY(8px);
+  }
+}
