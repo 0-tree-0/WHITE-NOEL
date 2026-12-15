@@ -2847,3 +2847,13 @@ body.character-popup-open { overflow: hidden; }
     transform:none;
   }
 }
+
+/* Give the carousel arrows solid site-navy circles for contrast. */
+.characters .carousel-arrow,
+.mobile-entry-carousel-host .carousel-arrow {
+  border:1px solid rgba(205,222,241,.92);
+  border-radius:50%;
+  background:#081321 !important;
+  color:#edf2f7 !important;
+  box-shadow:0 0 12px rgba(145,168,191,.22), inset 0 0 8px rgba(169,193,216,.08);
+}
