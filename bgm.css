@@ -363,3 +363,18 @@
 .archive-bgm-launcher { width:44px; height:44px; }
 .archive-bgm-snowflake { font-size:24px; }
 .archive-bgm-caption { font-size:8px; }
+
+/* Keep the snowflake and its overlapping ON/OFF label centered as one control. */
+.archive-bgm-launcher-wrap {
+  align-items:center;
+  justify-content:flex-start;
+  flex-direction:column;
+  gap:0;
+}
+.archive-bgm-launcher { order:1; margin-inline:auto; }
+.archive-bgm-caption {
+  order:2;
+  align-self:center;
+  margin-inline:auto;
+  text-align:center;
+}
