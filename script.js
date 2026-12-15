@@ -357,16 +357,39 @@ if (characterList) {
 })();
 
 
-/* Mobile-only entry screen; desktop keeps its existing opening layout. */
+/* Keep the intro as the main screen and swap portraits for a compact carousel. */
 (() => {
   const gate = document.getElementById("mobile-entry-gate");
   const enter = document.getElementById("mobile-entry-button");
-  if (!gate || !enter) return;
+  const portraitNav = document.getElementById("mobile-character-portraits");
+  const carouselHost = document.getElementById("mobile-entry-carousel-host");
+  const carousel = document.getElementById("character-list");
+  if (!gate || !enter || !portraitNav || !carouselHost || !carousel) return;
+
+  const carouselHome = carousel.parentElement;
+  const initialLabel = "입장하기 <span aria-hidden=\"true\">↓</span>";
+  let entered = false;
   document.body.classList.add("mobile-entry-active");
+
   enter.addEventListener("click", () => {
-    gate.hidden = true;
-    document.body.classList.remove("mobile-entry-active");
-    window.scrollTo({ top: 0, behavior: "auto" });
+    entered = !entered;
+    if (entered) {
+      carouselHost.hidden = false;
+      carouselHost.appendChild(carousel);
+      portraitNav.hidden = true;
+      gate.classList.add("is-entered");
+      document.body.classList.add("archive-intro-mode");
+      enter.innerHTML = "아이콘 목록 보기 <span aria-hidden=\"true\">↑</span>";
+      enter.setAttribute("aria-expanded", "true");
+    } else {
+      if (carouselHome) carouselHome.appendChild(carousel);
+      carouselHost.hidden = true;
+      portraitNav.hidden = false;
+      gate.classList.remove("is-entered");
+      enter.innerHTML = initialLabel;
+      enter.setAttribute("aria-expanded", "false");
+    }
+    window.dispatchEvent(new Event("resize"));
   });
 })();
 
