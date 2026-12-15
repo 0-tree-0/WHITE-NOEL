@@ -2512,3 +2512,42 @@ body.character-popup-open { overflow: hidden; }
   0%, 68%, 100% { color: rgba(237,242,247,.78); text-shadow: 0 1px 7px rgba(4,10,18,.8); }
   82% { color: #ffe39a; text-shadow: 0 0 4px rgba(255,221,128,.9), 0 0 12px rgba(255,194,80,.7); }
 }
+
+
+/* Show neighboring character art at both edges of the compact carousel. */
+.mobile-entry-carousel-host .character-track { gap: 5px; }
+.mobile-entry-carousel-host .character-card {
+  flex: 0 0 82%;
+  width: 82%;
+  max-width: 82%;
+  opacity: .42;
+  transform: scale(.92);
+}
+.mobile-entry-carousel-host .character-card.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.mobile-entry-carousel-host .character-card:not(.is-active) .character-visual {
+  border-color: rgba(205,222,241,.22);
+}
+.mobile-entry-carousel-host .character-current-name[data-faction] { transition: color .2s; }
+.carousel-current-name[data-faction="REVERIE"] {
+  color:#d58bff;
+  animation:faction-reverie-glint 2s ease-in-out infinite;
+}
+.carousel-current-name[data-faction="REGRET"] {
+  color:#ff5263;
+  animation:faction-regret-glint 2s ease-in-out infinite;
+}
+.carousel-current-name[data-faction="CELESTE"] {
+  color:#35a7ff;
+  animation:faction-celeste-glint 2s ease-in-out infinite;
+}
+.carousel-current-name[data-faction="DELIGHT"] {
+  color:#45f076;
+  animation:faction-delight-glint 2s ease-in-out infinite;
+}
+@keyframes faction-reverie-glint { 0%,68%,100% {text-shadow:none;} 82% {color:#f0c7ff;text-shadow:0 0 5px #db8bff,0 0 13px #bd4dff;} }
+@keyframes faction-regret-glint { 0%,68%,100% {text-shadow:none;} 82% {color:#ffb3b9;text-shadow:0 0 5px #ff626f,0 0 13px #ff334c;} }
+@keyframes faction-celeste-glint { 0%,68%,100% {text-shadow:none;} 82% {color:#b2e5ff;text-shadow:0 0 5px #42b8ff,0 0 13px #168dff;} }
+@keyframes faction-delight-glint { 0%,68%,100% {text-shadow:none;} 82% {color:#b8ffc8;text-shadow:0 0 5px #59ff83,0 0 13px #18db55;} }
