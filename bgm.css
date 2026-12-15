@@ -525,3 +525,27 @@
   .archive-bgm-controls .archive-bgm-play { width:40px; height:40px; flex-basis:40px; }
   .archive-bgm-controls button { height:25px; }
 }
+
+
+/* Desktop BGM controls align with the expanded intro rather than the old mobile column. */
+@media (min-width: 1024px) {
+  .archive-bgm-launcher-wrap {
+    top: clamp(24px, 3.6vh, 42px);
+    left: clamp(28px, 4vw, 64px);
+    right: auto;
+    bottom: auto;
+  }
+  .archive-bgm-launcher { width: 54px; height: 54px; }
+  .archive-bgm-snowflake { font-size: 29px; }
+  .archive-bgm-caption {
+    min-height: 25px;
+    margin-top: -9px;
+    padding: 4px 12px;
+    font-size: 10px;
+  }
+  .archive-bgm-panel {
+    width: min(460px, 40vw);
+    height: min(82dvh, 820px);
+    max-height: calc(100dvh - 36px);
+  }
+}
