@@ -2778,3 +2778,31 @@ body.character-popup-open { overflow: hidden; }
   .mobile-entry-archive { margin-top:10px; }
   .mobile-entry-content .mobile-character-portraits { padding-top:8px; }
 }
+
+
+/* Balance the intro vertically and keep the portrait tray near the safe bottom. */
+@media (max-width:10000px) {
+  .mobile-entry-gate:not(.is-entered) .mobile-entry-content {
+    justify-content:space-between;
+    min-height:100dvh;
+    padding-bottom:calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-entry-gate:not(.is-entered) .mobile-entry-top {
+    flex:0 0 auto;
+  }
+  .mobile-entry-gate:not(.is-entered) .mobile-faction-prompt,
+  .mobile-entry-gate:not(.is-entered) .mobile-faction-prompt p+p {
+    text-align:center !important;
+  }
+  .mobile-entry-gate:not(.is-entered) .mobile-entry-archive {
+    flex:0 0 auto;
+    margin:12px auto 0;
+  }
+  .mobile-entry-gate:not(.is-entered) .mobile-character-portraits {
+    padding:10px 5px 8px;
+  }
+}
+@media (max-height:760px) {
+  .mobile-entry-gate:not(.is-entered) .mobile-entry-archive { margin-top:8px; }
+  .mobile-entry-gate:not(.is-entered) .mobile-character-portraits { padding:7px 5px 6px; }
+}
