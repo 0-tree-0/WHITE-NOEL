@@ -321,7 +321,15 @@ if (characterList) {
 
     const portraitNav = document.getElementById("mobile-character-portraits");
     if (portraitNav) {
-      characters.forEach((character, index) => {
+      const factionOrder = { REVERIE: 0, CELESTE: 1, REGRET: 2, DELIGHT: 3 };
+      const portraitEntries = characters
+        .map((character, index) => ({ character, index }))
+        .sort((a, b) =>
+          (factionOrder[a.character.faction] ?? 99) -
+          (factionOrder[b.character.faction] ?? 99) || a.index - b.index
+        );
+
+      portraitEntries.forEach(({ character, index }, displayIndex) => {
         const portraitButton = document.createElement("button");
         portraitButton.type = "button";
         portraitButton.className = "mobile-character-portrait";
@@ -329,7 +337,7 @@ if (characterList) {
         const portrait = document.createElement("img");
         portrait.src = character.image;
         portrait.alt = "";
-        portrait.loading = index < 6 ? "eager" : "lazy";
+        portrait.loading = displayIndex < 7 ? "eager" : "lazy";
         portrait.decoding = "async";
         const portraitName = document.createElement("span");
         portraitName.textContent = character.name;
