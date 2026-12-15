@@ -2701,3 +2701,30 @@ body.character-popup-open { overflow: hidden; }
   .mobile-entry-archive { margin-top:6px; }
   .mobile-character-portrait img { width:34px; }
 }
+
+
+/* Use the compact main title sizing from the expanded character view. */
+@media (max-width:10000px) {
+  .mobile-entry-content .mobile-entry-brand h1 {
+    font-size:clamp(23px,7vw,30px) !important;
+  }
+  .mobile-entry-content .mobile-entry-location {
+    font-size:7px !important;
+  }
+  .mobile-entry-content .mobile-faction-prompt {
+    margin-bottom:14px;
+  }
+  .mobile-entry-content .mobile-faction-prompt p:first-child {
+    font-size:11px;
+    line-height:1.28;
+  }
+  .mobile-entry-content .mobile-faction-prompt .mobile-entry-day {
+    font-size:14px;
+  }
+  .mobile-entry-content .mobile-faction-prompt p+p {
+    margin:14px auto 0;
+    padding:4px 0;
+    font-size:14px;
+    line-height:1.35;
+  }
+}
