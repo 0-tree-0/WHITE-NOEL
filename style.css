@@ -2479,3 +2479,17 @@ body.character-popup-open { overflow: hidden; }
   .mobile-entry-carousel-host .character-layout { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); gap:6px; }
   .mobile-entry-carousel-host .character-visual { width:min(100%,104px); }
 }
+
+
+/* Small Click cue below each faction emblem. */
+@media (max-width:10000px) {
+  .mobile-entry-click {
+    display:block;
+    margin-top:-2px;
+    color:rgba(237,242,247,.78);
+    font:400 7px/1.2 "Cormorant Garamond",serif;
+    letter-spacing:.08em;
+    text-align:center;
+    text-shadow:0 1px 7px rgba(4,10,18,.8);
+  }
+}
