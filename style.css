@@ -2752,3 +2752,28 @@ body.character-popup-open { overflow: hidden; }
     font-size:7px !important;
   }
 }
+
+
+/* Give the logo row and portrait tray breathing room; keep actions text-sized. */
+@media (max-width:10000px) {
+  .mobile-entry-logos { margin-bottom:4px; }
+  .mobile-entry-content .mobile-entry-button,
+  .mobile-entry-gate.is-entered .mobile-entry-button {
+    width:fit-content;
+    min-width:0;
+    max-width:calc(100% - 12px);
+    align-self:center;
+    justify-content:center;
+    margin-top:14px;
+    padding:5px 10px;
+    white-space:nowrap;
+  }
+  .mobile-entry-archive { margin-top:14px; }
+  .mobile-entry-content .mobile-character-portraits { padding-top:11px; }
+}
+@media (max-height:760px) {
+  .mobile-entry-content .mobile-entry-button,
+  .mobile-entry-gate.is-entered .mobile-entry-button { margin-top:10px; }
+  .mobile-entry-archive { margin-top:10px; }
+  .mobile-entry-content .mobile-character-portraits { padding-top:8px; }
+}
