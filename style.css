@@ -2583,3 +2583,22 @@ body.character-popup-open { overflow: hidden; }
 .mobile-entry-content .mobile-faction-prompt p + p {
   margin-top: 18px;
 }
+
+
+/* Color each creator credit to match its faction emblem. */
+.mobile-entry-faction:nth-child(1) .mobile-entry-author {
+  color:#d58bff;
+  animation:faction-reverie-glint 2s ease-in-out infinite;
+}
+.mobile-entry-faction:nth-child(2) .mobile-entry-author {
+  color:#ff5263;
+  animation:faction-regret-glint 2s ease-in-out infinite;
+}
+.mobile-entry-faction:nth-child(3) .mobile-entry-author {
+  color:#35a7ff;
+  animation:faction-celeste-glint 2s ease-in-out infinite;
+}
+.mobile-entry-faction:nth-child(4) .mobile-entry-author {
+  color:#45f076;
+  animation:faction-delight-glint 2s ease-in-out infinite;
+}
