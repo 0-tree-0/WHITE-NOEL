@@ -397,7 +397,7 @@ if (characterList) {
 /* Keep the entry archive count in sync with the character data. */
 (() => {
   const count = document.getElementById("mobile-entry-record-count");
-  if (count) count.textContent = String(characters.length).padStart(2, "0") + " RECORDS";
+  if (count) count.textContent = String(characters.length).padStart(2, "0") + " 인물기록";
 })();
 
 
