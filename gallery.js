@@ -52,8 +52,8 @@ window.CHARACTERS = [
     name: "주형진",
     faction: "REGRET",
     factionLogo: "./images/REGRET_lighter-transparent.png",
-    image: "./images/Ju-Hyeong-jin2.png",
-    popupImage: "./images/Ju-Hyeong-jin3.png",
+    image: "./images/Ju-Hyeong-jin2.jpeg",
+    popupImage: "./images/Ju-Hyeong-jin3.jpeg",
     alt: "리그렛 소속 변호사",
     description: "변호사\n리그렛 소속\n건강·의료품 관리"
   },
