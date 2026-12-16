@@ -3318,3 +3318,16 @@ body.character-popup-open { overflow: hidden; }
   .mobile-entry-content .mobile-character-portrait img { width: 70px; }
   .mobile-entry-content .mobile-character-portraits { gap: 10px 7px; padding: 12px 10px; }
 }
+
+@media (max-width:1023px) {
+  .mobile-entry-gate:not(.is-entered) .mobile-faction-prompt p:first-child {
+    font-size:calc(13px + 2pt);
+  }
+  .mobile-entry-gate:not(.is-entered) .mobile-faction-prompt .mobile-entry-day {
+    margin-bottom:8px;
+  }
+  .mobile-entry-gate:not(.is-entered) .mobile-faction-prompt p + p {
+    position:relative;
+    top:-8px;
+  }
+}
