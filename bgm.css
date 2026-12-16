@@ -549,3 +549,39 @@
     max-height: calc(100dvh - 36px);
   }
 }
+
+/* Compact player: size the panel to the playlist, including on short screens. */
+.archive-bgm-panel {
+  box-sizing:border-box;
+  width:clamp(144px,36vw,190px);
+  height:auto;
+  max-height:calc(100dvh - 40px);
+  overflow:auto;
+  padding:8px 6px 0;
+  border-radius:14px;
+}
+@media (min-width:768px) {
+  .archive-bgm-panel { width:min(220px,21vw); }
+}
+@media (min-width:1024px) {
+  .archive-bgm-panel { width:min(230px,20vw); }
+}
+.archive-bgm-close { top:0; right:0; width:26px; height:26px; padding:0; font-size:19px; }
+.archive-bgm-ornament { margin:-4px auto 0; font-size:13px; }
+.archive-bgm-ornament-bottom { display:none; }
+.archive-bgm-heading { margin:2px 0 4px; font-size:9px; letter-spacing:.06em; }
+.archive-bgm-title { margin:0 0 3px; font-size:14px; letter-spacing:.01em; text-wrap:balance; }
+.archive-bgm-seek input { margin:0; height:14px; }
+.archive-bgm-seek div { font-size:10px; }
+.archive-bgm-controls { gap:0; margin:3px 0; }
+.archive-bgm-controls button { padding:0; width:24px; height:26px; flex:0 0 24px; font-size:12px; }
+.archive-bgm-controls .archive-bgm-play { width:34px; height:34px; flex-basis:34px; gap:1px; }
+.archive-bgm-play-icon { font-size:13px; }
+.archive-bgm-play-label { font-size:7px; }
+.archive-bgm-status { margin:0; min-height:0; line-height:1.4; text-wrap:balance; word-break:keep-all; }
+.archive-bgm-divider { margin:0; }
+.archive-bgm-divider i { font-size:12px; }
+.archive-bgm-list { margin:0; padding:0; }
+.archive-bgm-list li:last-child { border-bottom:0; }
+.archive-bgm-track { min-height:24px; gap:4px; padding:2px 3px; font-size:12px; letter-spacing:0; }
+.archive-bgm-marker { width:12px; flex-basis:12px; font-size:10px; }
