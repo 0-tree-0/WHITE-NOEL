@@ -51,9 +51,7 @@
   function paintPlaybackState(playing) {
     paintSwitchState(playing);
     const icon = playButton.querySelector(".archive-bgm-play-icon");
-    const label = playButton.querySelector(".archive-bgm-play-label");
     if (icon) icon.textContent = playing ? "Ⅱ" : "▶";
-    if (label) label.textContent = playing ? "일시정지" : "재생";
     playButton.setAttribute("aria-label", playing ? "일시정지" : "재생");
     renderTracks();
   }
