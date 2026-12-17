@@ -585,3 +585,13 @@
 .archive-bgm-list li:last-child { border-bottom:0; }
 .archive-bgm-track { min-height:24px; gap:4px; padding:2px 3px; font-size:12px; letter-spacing:0; }
 .archive-bgm-marker { width:12px; flex-basis:12px; font-size:10px; }
+
+/* Dock the playlist to the left edge of the screen. */
+.archive-bgm-overlay {
+  justify-items:start;
+  padding-left:0;
+}
+.archive-bgm-panel {
+  border-left:0;
+  border-radius:0 14px 14px 0;
+}
