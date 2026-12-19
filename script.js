@@ -499,6 +499,13 @@ if (characterList) {
     mystery.type = "button";
     mystery.setAttribute("aria-label", "???");
     const gallery = document.getElementById("if-gallery");
+    const bgm = document.getElementById("archive-bgm-audio");
+    const music = document.getElementById("gallery-music");
+    function stopMusic() {
+      music.pause();
+      music.currentTime = 0;
+    }
+    window.addEventListener("pagehide", stopMusic);
     const rows = gallery.querySelector(".if-rows");
     const current = ["Han-Yu-dam", "Kwon-Lee-heon", "Nam-Do-ha", "Lee-Ro-woon"];
     function addRow(names, suffix) {
@@ -520,14 +527,22 @@ if (characterList) {
         addRow(current, ".jpg");
         addRow([current[1], current[2], current[0], current[3]], "_past.jpeg");
       }
+      // Start directly within the tap so mobile browsers allow playback.
+      bgm.pause();
+      music.play().catch(error => {
+        if (error.name !== "AbortError") console.error("갤러리 음악 재생 실패", error);
+      });
       mystery.classList.add("is-broken");
       setTimeout(() => {
         mystery.classList.remove("is-broken");
-        if (mystery.getClientRects().length) gallery.showModal();
+        if (mystery.getClientRects().length) gallery.showModal(); else stopMusic();
       }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
     });
     gallery.querySelector("button").addEventListener("click", () => gallery.close());
-    gallery.addEventListener("close", () => mystery.focus({preventScroll:true}));
+    gallery.addEventListener("close", () => {
+      stopMusic();
+      mystery.focus({preventScroll:true});
+    });
     mystery.className = "mobile-character-portrait mystery-portrait";
     const name = document.createElement("span");
     name.textContent = "???";
