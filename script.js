@@ -488,3 +488,61 @@ if (characterList) {
     trigger.focus({ preventScroll:true });
   });
 })();
+
+// Reveal the unknown portrait once per page, after returning from any outpost.
+(() => {
+  const portraits = document.getElementById("mobile-character-portraits");
+  if (!portraits) return;
+  function revealPortrait() {
+    if (portraits.querySelector(".mystery-portrait")) return;
+    const mystery = document.createElement("button");
+    mystery.type = "button";
+    mystery.setAttribute("aria-label", "???");
+    const gallery = document.getElementById("if-gallery");
+    const rows = gallery.querySelector(".if-rows");
+    const current = ["Han-Yu-dam", "Kwon-Lee-heon", "Nam-Do-ha", "Lee-Ro-woon"];
+    function addRow(names, suffix) {
+      const strip = document.createElement("div");
+      for (const name of names.concat(names)) {
+        const image = document.createElement("img");
+        image.alt = "";
+        image.src = "./images/" + name + suffix;
+        strip.append(image);
+      }
+      const slices = strip.cloneNode(true);
+      slices.className = "if-glitch";
+      strip.append(slices);
+      rows.append(strip);
+    }
+    mystery.addEventListener("click", () => {
+      if (mystery.classList.contains("is-broken")) return;
+      if (!rows.childElementCount) {
+        addRow(current, ".jpg");
+        addRow([current[1], current[2], current[0], current[3]], "_past.jpeg");
+      }
+      mystery.classList.add("is-broken");
+      setTimeout(() => {
+        mystery.classList.remove("is-broken");
+        if (mystery.getClientRects().length) gallery.showModal();
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
+    });
+    gallery.querySelector("button").addEventListener("click", () => gallery.close());
+    gallery.addEventListener("close", () => mystery.focus({preventScroll:true}));
+    mystery.className = "mobile-character-portrait mystery-portrait";
+    const name = document.createElement("span");
+    name.textContent = "???";
+    const globe = document.createElement("img");
+    globe.src = "./images/snow globe.png";
+    globe.alt = "";
+    const broken = globe.cloneNode();
+    broken.src = "./images/Broken snow globe.png";
+    const icon = document.createElement("div");
+    icon.className = "globe-icon";
+    icon.append(globe, broken);
+    mystery.append(icon, name);
+    portraits.append(mystery);
+  }
+  document.querySelectorAll(".mobile-faction-back").forEach(back => {
+    back.addEventListener("click", revealPortrait);
+  });
+})();

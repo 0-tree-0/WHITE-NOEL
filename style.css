@@ -2173,7 +2173,7 @@ body.character-popup-open { overflow: hidden; }
     overflow:auto; padding:calc(58px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
     background:
       linear-gradient(180deg,rgba(20,8,31,.54),rgba(14,8,25,.90)),
-      url("./images/REVERIE.png") center/cover no-repeat;
+      url("./images/REVETIE.png") center/cover no-repeat;
     color:#f4eaff;
   }
   .mobile-faction-back {
@@ -3329,5 +3329,145 @@ body.character-popup-open { overflow: hidden; }
   .mobile-entry-gate:not(.is-entered) .mobile-faction-prompt p + p {
     position:relative;
     top:-8px;
+  }
+}
+
+.mobile-entry-content .mystery-portrait {
+  display:flex;
+  grid-area:2 / 4;
+  cursor:pointer;
+}
+.globe-icon {
+  display:grid; width:clamp(44px,12vw,58px); aspect-ratio:1;
+  max-width:100%; pointer-events:none;
+}
+.mobile-entry-content .mystery-portrait .globe-icon img {
+  grid-area:1 / 1; width:100%; height:100%; min-width:0; min-height:0;
+  object-fit:contain; background:none; border:0; border-radius:0;
+  box-shadow:none; transform:scale(1.22);
+}
+.globe-icon img + img, .is-broken .globe-icon img:first-child { opacity:0; }
+.is-broken .globe-icon img + img { opacity:1; }
+@media (max-width:360px) {
+  .globe-icon { width:clamp(42px,12vw,52px); }
+}
+@media (min-width:1024px) {
+  .globe-icon { width:clamp(72px,7.2vw,98px); }
+}
+@media (min-width:1024px) and (max-height:760px) {
+  .globe-icon { width:70px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .mystery-portrait { animation:mystery-reveal 1.2s .35s ease-out both; }
+  @keyframes mystery-reveal { from { opacity:0; } to { opacity:1; } }
+  .is-broken .globe-icon { animation:globe-crack .24s ease-out; }
+  @keyframes globe-crack {
+    20%,60% { transform:translateX(-2px) rotate(-5deg); }
+    40%,80% { transform:translateX(2px) rotate(4deg); }
+  }
+}
+
+#if-gallery {
+  position:fixed; inset:0; margin:0; padding:0; border:0;
+  width:100%; height:100%; max-width:none; max-height:none;
+  background:#000; overflow:hidden; overscroll-behavior:contain;
+}
+#if-gallery::backdrop { background:#000; }
+.if-rows { display:flex; flex-direction:column; height:100%; gap:3px; align-items:flex-start; }
+.if-rows > div { position:relative; display:flex; flex:1; min-height:0; width:max-content; animation:if-roll 60s linear infinite; }
+.if-rows > div + div { animation-direction:reverse; animation-delay:-6s; }
+.if-rows img {
+  display:block; width:max(50dvh,25vw); height:100%; flex:none; object-fit:cover;
+  box-sizing:border-box; border-right:3px solid black;
+}
+#if-gallery button {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%); width:40px; height:40px; padding:0 0 2px;
+  border:0; border-radius:50%; background:white; color:black;
+  font:400 22px/1 Arial,sans-serif; cursor:pointer; box-shadow:0 2px 10px #0005;
+}
+#if-gallery button::after { content:""; position:absolute; inset:-4px; }
+@keyframes if-roll { to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce) {
+  .if-rows > div { animation-play-state:paused; }
+}
+
+.if-glitch { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  /* Match the displacement of the 60s roll during each 145ms hold. */
+  .if-rows > div {
+    --step:1;
+    animation:if-roll 60s linear infinite, if-stutter 11.6s linear -4.1s infinite;
+  }
+  .if-rows > div + div {
+    --step:-1;
+    animation-direction:reverse, normal;
+    animation-delay:-6s, -7s;
+  }
+  @keyframes if-stutter {
+    0%, 45.5%, 50%, 100% { translate:0; }
+    46% { translate:calc(var(--step) * 8px); }
+    47.25% { translate:calc(var(--step) * (8px + 0.120833%)); }
+    48.5% { translate:calc(var(--step) * -3px); }
+  }
+  .if-glitch {
+    display:flex; position:absolute; inset:0; pointer-events:none;
+    opacity:0; --shift:22px;
+    animation:if-signal 11.6s steps(1) -4.1s infinite;
+  }
+  .if-rows > div + div .if-glitch {
+    --shift:-25px;
+    animation-delay:-1.2s;
+  }
+  .if-glitch::after {
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(transparent 0 3px,#06132855 3px 4px);
+  }
+  /* Four short bursts per cycle. The original row keeps moving underneath. */
+  @keyframes if-signal {
+    0%, 25.5%, 50%, 75.5%, 100% { opacity:0; }
+
+    /* Horizontal tearing */
+    22% {
+      opacity:.9; transform:translateX(var(--shift));
+      clip-path:polygon(0 16%,100% 16%,100% 18%,0 18%,0 22%,100% 22%,100% 31%,0 31%,0 34%,100% 34%,100% 35%,0 35%);
+      filter:hue-rotate(-78deg) saturate(2);
+    }
+    23% {
+      opacity:.86; transform:translateX(calc(-1 * var(--shift)));
+      clip-path:inset(32% 0 62%); filter:hue-rotate(110deg) saturate(2);
+    }
+    24% {
+      opacity:.65; transform:translateX(8px);
+      clip-path:inset(54% 0 44%); filter:contrast(1.6);
+    }
+
+    /* Two offset colour ghosts */
+    45.5%, 48% {
+      opacity:.48; transform:translateX(-8px);
+      clip-path:inset(23% 0 29%); filter:sepia(1) saturate(5) hue-rotate(130deg);
+    }
+    46.75% {
+      opacity:.5; transform:translateX(10px);
+      clip-path:inset(26% 0 25%); filter:sepia(1) saturate(5) hue-rotate(275deg);
+    }
+    49% { opacity:0; }
+
+    /* Monochrome tracking band */
+    72%, 73%, 74% {
+      opacity:.85; transform:translate(4px,-3px); filter:grayscale(1) contrast(1.5);
+      clip-path:inset(19% 0 68%);
+    }
+    73% { clip-path:inset(43% 0 41%); transform:translate(-7px,2px); }
+    74% { clip-path:inset(70% 0 20%); }
+
+    /* Block dropouts */
+    95.5%, 97%, 98.5% {
+      opacity:.9; transform:translateX(var(--shift)); filter:contrast(1.4) saturate(.5);
+      clip-path:inset(36% 0 34%);
+      mask-image:repeating-linear-gradient(90deg,#000 0 35px,transparent 35px 58px,#000 58px 68px,transparent 68px 139px);
+    }
+    97% { mask-position:47px 0; clip-path:inset(31% 0 57%); transform:translateX(-16px); }
+    98.5% { mask-position:-23px 0; clip-path:inset(60% 0 32%); }
   }
 }
